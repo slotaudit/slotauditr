@@ -6,7 +6,8 @@ bibentry(
   year = "2026",
   note = "R package version 0.1.0",
   url = "https://github.com/slotaudit/slotauditr",
-  textVersion = "Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round Data of SlotAudit. R package version 0.1.0. https://github.com/slotaudit/slotauditr"
+  doi = "10.5281/zenodo.25420246",
+  textVersion = "Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round Data of SlotAudit. R package version 0.1.0. https://github.com/slotaudit/slotauditr. https://doi.org/10.5281/zenodo.25420246"
 )
 
 bibentry(
@@ -16,10 +17,11 @@ bibentry(
   organization = "SlotAudit",
   year = "2026",
   url = "https://slotaudit.com/studies",
+  doi = "10.5281/zenodo.25420147",
   note = paste("Data licensed CC BY 4.0. Credit the study page of the study you use,",
                "https://slotaudit.com/studies/<study>. Data repository:",
                "https://github.com/slotaudit/slotaudit-data"),
   textVersion = paste("Karajanov, M. (2026). SlotAudit: round-by-round results of online slots,",
-                      "counted in the studios' official demos. https://slotaudit.com/studies.",
+                      "counted in the studios' official demos. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147.",
                       "Cite the study page you use, https://slotaudit.com/studies/<study> (CC BY 4.0).")
 )

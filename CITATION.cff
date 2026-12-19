@@ -4,6 +4,7 @@ type: software
 title: "slotauditr: Read and Replay the Open Slot Round Data of SlotAudit"
 version: "0.1.0"
 date-released: 2026-12-19
+doi: 10.5281/zenodo.25420246
 authors:
   - family-names: Karajanov
     given-names: Matze

@@ -62,4 +62,4 @@ Code: MIT. Data: CC BY 4.0, credit SlotAudit and link the study page. Method: ht
 
 ## How to cite
 
-`citation("slotauditr")` gives both: the package (SlotAudit, *slotauditr 0.1.0*, https://github.com/slotaudit/slotauditr) and the study pages on https://slotaudit.com/studies that the data comes from. `CITATION.cff` has the same.
+`citation("slotauditr")` gives both: the package (SlotAudit, *slotauditr 0.1.0*, https://github.com/slotaudit/slotauditr, https://doi.org/10.5281/zenodo.25420246) and the study pages on https://slotaudit.com/studies that the data comes from. `CITATION.cff` has the same.
