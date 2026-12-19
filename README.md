@@ -1,6 +1,6 @@
 # slotauditr
 
-> **DRAFT for review.** Not published, not on CRAN, not pushed anywhere yet.
+Not on CRAN: install it from GitHub, as below.
 
 Read and replay the open round-by-round data of [SlotAudit](https://slotaudit.com/studies): every paid round of online slots, counted in the studios' official demos, with the RTP each demo states. Base R only, no dependencies.
 
