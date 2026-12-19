@@ -43,8 +43,23 @@ Where the files come from: the option `slotauditr.data`, then the environment va
 
 ## What was checked
 
-The functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) against all 13 study-mode combinations of the 8 published studies: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the rounded middle stretch equals what the study pages print, and the return equals `observedReturnPercent` of every `analysis.json` to 1e-6. `R CMD check` has **not** been run (no R installation).
+The functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) against all 13 study-mode combinations of the 8 published studies: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the rounded middle stretch equals what the study pages print, and the return equals `observedReturnPercent` of every `analysis.json` to 1e-6. `R CMD check --as-cran` passes on macOS, Windows and three Ubuntu versions in this repository's GitHub Actions.
 
 Python counterpart: [`python/`](https://github.com/slotaudit/slotaudit-data/tree/main/python) in the data repository. Simulated sessions use R's random numbers, so they do not match the Python ones for the same seed.
 
-Cite: `citation("slotauditr")`. Licence: MIT (code). Method: https://slotaudit.com/methodology
+## Related
+
+- [slotaudit-data](https://github.com/slotaudit/slotaudit-data): every counted round of every study and the casino table (CC BY 4.0)
+- [rtp-changelog](https://github.com/slotaudit/rtp-changelog): the dated record of what casinos state, one file per casino
+- [slotaudit-mcp](https://github.com/slotaudit/slotaudit-mcp): a read-only MCP server over the same data
+- [open-rtp-spec](https://github.com/slotaudit/open-rtp-spec): a draft format in which a casino could publish the RTP version it runs
+
+All of them come from https://slotaudit.com, organisation https://github.com/slotaudit.
+
+## Licence
+
+Code: MIT. Data: CC BY 4.0, credit SlotAudit and link the study page. Method: https://slotaudit.com/methodology
+
+## How to cite
+
+`citation("slotauditr")` gives both: the package (SlotAudit, *slotauditr 0.1.0*, https://github.com/slotaudit/slotauditr) and the study pages on https://slotaudit.com/studies that the data comes from. `CITATION.cff` has the same.

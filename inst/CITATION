@@ -1,4 +1,15 @@
 bibentry(
+  bibtype = "Manual",
+  title = "slotauditr: Read and Replay the Open Slot Round Data of 'SlotAudit'",
+  author = person("Matze", "Karajanov"),
+  organization = "SlotAudit",
+  year = "2026",
+  note = "R package version 0.1.0",
+  url = "https://github.com/slotaudit/slotauditr",
+  textVersion = "Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round Data of SlotAudit. R package version 0.1.0. https://github.com/slotaudit/slotauditr"
+)
+
+bibentry(
   bibtype = "Misc",
   title = "SlotAudit: round-by-round results of online slots, counted in the studios' official demos",
   author = person("Matze", "Karajanov"),
