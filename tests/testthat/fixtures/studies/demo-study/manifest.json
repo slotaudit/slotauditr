@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 3,
+  "measurement": {
+    "providerGameId": "demo",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.49"
+      },
+      "evidence": { "kind": "native_configuration_lock" }
+    }
+  },
+  "fields": ["mode", "session", "round"]
+}

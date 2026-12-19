@@ -1,0 +1,21 @@
+Package: slotauditr
+Type: Package
+Title: Read and Replay the Open Slot Round Data of 'SlotAudit'
+Version: 0.1.0
+Authors@R: person("Matze", "Karajanov", email = "matze@slotaudit.com", role = c("aut", "cre"))
+Description: Loads the open round-by-round results of online slots counted by
+    'SlotAudit' in the studios' official demos (https://slotaudit.com/studies),
+    with the RTP each demo states. Computes the return of a count, the median
+    return of consecutive runs of 100 paid rounds (the "middle 100-spin
+    stretch" printed on the study pages) and simulates sessions by resampling
+    the counted rounds. Amounts are demo credits, not money. A count is one
+    sample, not proof of a game's true return.
+License: MIT + file LICENSE
+URL: https://slotaudit.com/studies, https://github.com/Matzedoon/slotauditr
+BugReports: https://github.com/Matzedoon/slotauditr/issues
+Depends: R (>= 4.0.0)
+Imports: tools, utils
+Suggests: jsonlite, testthat (>= 3.0.0), withr
+Config/testthat/edition: 3
+Encoding: UTF-8
+RoxygenNote: 7.3.2

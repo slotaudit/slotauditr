@@ -1,0 +1,3 @@
+study,game,studio,published,mode,paid_rounds,sessions,cost_per_round_credits,stated_rtp_percent,observed_return_percent,observed_return_ci95_low,observed_return_ci95_high,middle_100_spin_return_percent,study_page
+demo-study,Demo,Demo Studio,2026-12-19,standard,10,2,1.00,96.50,70.00,10.00,200.00,62.50,https://slotaudit.com/studies/demo-study
+demo-study,Demo,Demo Studio,2026-12-19,ante,4,1,1.25,96.50,50.00,0.00,100.00,,https://slotaudit.com/studies/demo-study

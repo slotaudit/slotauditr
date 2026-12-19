@@ -1,0 +1,109 @@
+new_sa_rounds <- function(df, study) {
+  rownames(df) <- NULL
+  attr(df, "study") <- study
+  class(df) <- c("sa_rounds", "data.frame")
+  df
+}
+
+#' Read the rounds of a study
+#'
+#' Reads \code{rounds.csv} of a study: one row per paid round, in the order
+#' played. The file is read from a local checkout of the data repository when
+#' the option \code{slotauditr.data} or the environment variable
+#' \code{SLOTAUDIT_DATA} names one, otherwise downloaded from GitHub once and
+#' cached in \code{tools::R_user_dir("slotauditr", "cache")}.
+#'
+#' @param study The study folder name, as in the \code{study} column of
+#'   \code{\link{sa_studies}()}.
+#' @param mode Optional: only the rounds of this mode (\code{"standard"},
+#'   \code{"ante"}, \code{"bonus_buy"}, \code{"super_bonus_buy"}).
+#' @param refresh Download again even if a cached copy exists.
+#'
+#' @return A data frame of class \code{sa_rounds} with the columns
+#'   \code{mode}, \code{session}, \code{round}, \code{debit_credits} (what the
+#'   round cost), \code{return_credits} (what it paid back, free spins
+#'   included) and \code{free_spin_steps}. Demo credits, not money. The study
+#'   is kept in the attribute \code{"study"}.
+#'
+#' @details Source: \code{https://slotaudit.com/studies/<study>}. Data CC BY
+#'   4.0.
+#' @examples
+#' \dontrun{
+#' r <- sa_rounds("big-bass-bonanza-50000-standard-spins", mode = "standard")
+#' r
+#' }
+#' @export
+sa_rounds <- function(study, mode = NULL, refresh = FALSE) {
+  sa_check_study(study)
+  path <- sa_fetch(paste0("studies/", study, "/rounds.csv"), refresh = refresh, study = study)
+  df <- utils::read.csv(
+    path, stringsAsFactors = FALSE,
+    colClasses = c("character", "integer", "integer", "numeric", "numeric", "integer"))
+  want <- c("mode", "session", "round", "debit_credits", "return_credits", "free_spin_steps")
+  if (!identical(names(df), want)) {
+    stop("rounds.csv of ", study, " does not have the expected columns (",
+         paste(want, collapse = ", "), "). ", sa_source_line(study), call. = FALSE)
+  }
+  if (!is.null(mode)) {
+    if (!is.character(mode) || length(mode) != 1L || is.na(mode)) {
+      stop("`mode` must be one mode name. ", sa_source_line(study), call. = FALSE)
+    }
+    keep <- df$mode == mode
+    if (!any(keep)) {
+      stop(study, " has no rounds in mode '", mode, "'; modes: ",
+           paste(unique(df$mode), collapse = ", "), ". ", sa_source_line(study), call. = FALSE)
+    }
+    df <- df[keep, , drop = FALSE]
+  }
+  new_sa_rounds(df, study)
+}
+
+#' @export
+print.sa_rounds <- function(x, ...) {
+  study <- attr(x, "study")
+  plain <- as.data.frame(unclass(x), stringsAsFactors = FALSE)
+  attr(plain, "study") <- NULL
+  cat("SlotAudit rounds: ", nrow(plain), " paid rounds, modes: ",
+      paste(unique(plain$mode), collapse = ", "), "\n", sep = "")
+  if (nrow(plain)) {
+    cat("Study: ", sa_page(study), "\n", sep = "")
+  }
+  print(utils::head(plain, 6L), row.names = FALSE, ...)
+  if (nrow(plain) > 6L) cat("... ", nrow(plain) - 6L, " more rows\n", sep = "")
+  cat(sa_source_line(study), "\n", sep = "")
+  invisible(x)
+}
+
+#' The RTP the demo states
+#'
+#' Reads \code{manifest.json} of the study and returns the RTP in percent that
+#' the studio's demo states for each mode (\code{measurement.rtp.percentByMode}).
+#' The few fields needed are read with base R, so no JSON package is required.
+#'
+#' @inheritParams sa_rounds
+#' @return A named numeric vector, one value per mode, in percent.
+#' @details Source: \code{https://slotaudit.com/studies/<study>}.
+#' @examples
+#' \dontrun{
+#' sa_stated_rtp("big-bass-bonanza-50000-standard-spins")
+#' }
+#' @export
+sa_stated_rtp <- function(study, refresh = FALSE) {
+  sa_check_study(study)
+  path <- sa_fetch(paste0("studies/", study, "/manifest.json"), refresh = refresh, study = study)
+  text <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  block <- regmatches(text, regexpr("\"percentByMode\"\\s*:\\s*\\{[^}]*\\}", text))
+  if (length(block) != 1L) {
+    stop("manifest.json of ", study, " has no measurement.rtp.percentByMode. ",
+         sa_source_line(study), call. = FALSE)
+  }
+  pairs <- regmatches(block, gregexpr("\"[A-Za-z_]+\"\\s*:\\s*\"?[0-9.]+\"?", block))[[1]]
+  if (!length(pairs)) {
+    stop("Could not read the RTP figures in manifest.json of ", study, ". ",
+         sa_source_line(study), call. = FALSE)
+  }
+  keys <- gsub("\"", "", sub(":.*$", "", pairs))
+  vals <- as.numeric(gsub("[\" ]", "", sub("^[^:]*:", "", pairs)))
+  names(vals) <- trimws(keys)
+  vals
+}
