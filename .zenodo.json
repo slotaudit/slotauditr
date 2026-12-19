@@ -1,0 +1,33 @@
+{
+  "upload_type": "software",
+  "title": "slotauditr: Read and Replay the Open Slot Round Data of SlotAudit",
+  "description": "<p>An R package (base R, no dependencies) that loads the open round-by-round results of SlotAudit's slot studies, computes the return of a count and the middle 100-spin stretch with the study pages' rule, and simulates sessions by resampling the counted rounds. Data: https://github.com/slotaudit/slotaudit-data (CC BY 4.0).</p>",
+  "creators": [
+    {
+      "name": "Karajanov, Matze",
+      "affiliation": "SlotAudit",
+      "orcid": "0009-0004-4790-4717"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "imprint_publisher": "SlotAudit",
+  "keywords": [
+    "R",
+    "return to player",
+    "RTP",
+    "slot machines",
+    "volatility",
+    "open data",
+    "online gambling",
+    "R package"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://slotaudit.com/data",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "dataset"
+    }
+  ]
+}
