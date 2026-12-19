@@ -1,5 +1,5 @@
 sa_site <- "https://slotaudit.com"
-sa_remote <- "https://raw.githubusercontent.com/Matzedoon/slotaudit-data/main"
+sa_remote <- "https://raw.githubusercontent.com/slotaudit/slotaudit-data/main"
 
 sa_page <- function(study = NULL) {
   if (is.null(study) || length(study) != 1L || is.na(study)) {

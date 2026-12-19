@@ -11,8 +11,8 @@ Description: Loads the open round-by-round results of online slots counted by
     the counted rounds. Amounts are demo credits, not money. A count is one
     sample, not proof of a game's true return.
 License: MIT + file LICENSE
-URL: https://slotaudit.com/studies, https://github.com/Matzedoon/slotauditr
-BugReports: https://github.com/Matzedoon/slotauditr/issues
+URL: https://slotaudit.com/studies, https://github.com/slotaudit/slotauditr
+BugReports: https://github.com/slotaudit/slotauditr/issues
 Depends: R (>= 4.0.0)
 Imports: tools, utils
 Suggests: curl, jsonlite, testthat (>= 3.0.0), withr

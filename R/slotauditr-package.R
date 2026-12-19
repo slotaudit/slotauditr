@@ -12,7 +12,7 @@
 #' Where the files are read from, in this order: the option
 #' \code{slotauditr.data}, the environment variable \code{SLOTAUDIT_DATA}
 #' (a folder, for example a checkout of
-#' \url{https://github.com/Matzedoon/slotaudit-data}, or an https address),
+#' \url{https://github.com/slotaudit/slotaudit-data}, or an https address),
 #' then the repository on GitHub. Downloads are cached in
 #' \code{tools::R_user_dir("slotauditr", "cache")}; set the option
 #' \code{slotauditr.cache} to use another folder.

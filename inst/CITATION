@@ -7,7 +7,7 @@ bibentry(
   url = "https://slotaudit.com/studies",
   note = paste("Data licensed CC BY 4.0. Credit the study page of the study you use,",
                "https://slotaudit.com/studies/<study>. Data repository:",
-               "https://github.com/Matzedoon/slotaudit-data"),
+               "https://github.com/slotaudit/slotaudit-data"),
   textVersion = paste("Karajanov, M. (2026). SlotAudit: round-by-round results of online slots,",
                       "counted in the studios' official demos. https://slotaudit.com/studies.",
                       "Cite the study page you use, https://slotaudit.com/studies/<study> (CC BY 4.0).")

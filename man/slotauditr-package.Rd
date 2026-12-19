@@ -19,7 +19,7 @@ proof of a game's true return and not a statement about any casino.
 Where the files are read from, in this order: the option
 \code{slotauditr.data}, the environment variable \code{SLOTAUDIT_DATA}
 (a folder, for example a checkout of
-\url{https://github.com/Matzedoon/slotaudit-data}, or an https address),
+\url{https://github.com/slotaudit/slotaudit-data}, or an https address),
 then the repository on GitHub. Downloads are cached in
 \code{tools::R_user_dir("slotauditr", "cache")}; set the option
 \code{slotauditr.cache} to use another folder.
@@ -28,8 +28,8 @@ then the repository on GitHub. Downloads are cached in
 Useful links:
 \itemize{
   \item \url{https://slotaudit.com/studies}
-  \item \url{https://github.com/Matzedoon/slotauditr}
-  \item Report bugs at \url{https://github.com/Matzedoon/slotauditr/issues}
+  \item \url{https://github.com/slotaudit/slotauditr}
+  \item Report bugs at \url{https://github.com/slotaudit/slotauditr/issues}
 }
 }
 \author{

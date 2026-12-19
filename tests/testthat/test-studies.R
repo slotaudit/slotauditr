@@ -1,6 +1,6 @@
 # These tests mirror the Python tests of the data repository
 # (python/tests/test_slotaudit.py). They read the full files: from the folder in
-# SLOTAUDIT_DATA when it is set (a checkout of Matzedoon/slotaudit-data), else
+# SLOTAUDIT_DATA when it is set (a checkout of slotaudit/slotaudit-data), else
 # from GitHub (skipped offline).
 
 # What the live study pages print for "the middle 100-spin stretch",

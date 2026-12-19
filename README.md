@@ -4,13 +4,13 @@ Not on CRAN: install it from GitHub, as below.
 
 Read and replay the open round-by-round data of [SlotAudit](https://slotaudit.com/studies): every paid round of online slots, counted in the studios' official demos, with the RTP each demo states. Base R only, no dependencies.
 
-The source to credit is always the study page, `https://slotaudit.com/studies/<study>`. Data: CC BY 4.0 ([Matzedoon/slotaudit-data](https://github.com/Matzedoon/slotaudit-data)). Amounts are demo credits, not money. A count is one sample, not proof of a game's true return and not a statement about any casino.
+The source to credit is always the study page, `https://slotaudit.com/studies/<study>`. Data: CC BY 4.0 ([slotaudit/slotaudit-data](https://github.com/slotaudit/slotaudit-data)). Amounts are demo credits, not money. A count is one sample, not proof of a game's true return and not a statement about any casino.
 
 ## Install
 
 ```r
 # from GitHub (needs the repository to exist)
-remotes::install_github("Matzedoon/slotauditr")
+remotes::install_github("slotaudit/slotauditr")
 # later, from R-universe: see R-UNIVERSE.md
 ```
 
@@ -45,6 +45,6 @@ Where the files come from: the option `slotauditr.data`, then the environment va
 
 The functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) against all 13 study-mode combinations of the 8 published studies: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the rounded middle stretch equals what the study pages print, and the return equals `observedReturnPercent` of every `analysis.json` to 1e-6. `R CMD check` has **not** been run (no R installation).
 
-Python counterpart: [`python/`](https://github.com/Matzedoon/slotaudit-data/tree/main/python) in the data repository. Simulated sessions use R's random numbers, so they do not match the Python ones for the same seed.
+Python counterpart: [`python/`](https://github.com/slotaudit/slotaudit-data/tree/main/python) in the data repository. Simulated sessions use R's random numbers, so they do not match the Python ones for the same seed.
 
 Cite: `citation("slotauditr")`. Licence: MIT (code). Method: https://slotaudit.com/methodology
