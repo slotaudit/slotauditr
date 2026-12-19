@@ -15,7 +15,7 @@ URL: https://slotaudit.com/studies, https://github.com/Matzedoon/slotauditr
 BugReports: https://github.com/Matzedoon/slotauditr/issues
 Depends: R (>= 4.0.0)
 Imports: tools, utils
-Suggests: jsonlite, testthat (>= 3.0.0), withr
+Suggests: curl, jsonlite, testthat (>= 3.0.0), withr
 Config/testthat/edition: 3
 Encoding: UTF-8
 RoxygenNote: 7.3.2
