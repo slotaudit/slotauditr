@@ -11,7 +11,9 @@ sa_rounds(study, mode = NULL, refresh = FALSE)
 \code{\link{sa_studies}()}.}
 
 \item{mode}{Optional: only the rounds of this mode (\code{"standard"},
-\code{"ante"}, \code{"bonus_buy"}, \code{"super_bonus_buy"}).}
+\code{"ante"}, \code{"bonus_buy"}, \code{"super_bonus_buy"}, and on The
+Dog House Megaways its two bonus buys at one price,
+\code{"bonus_buy_raining_wilds"} and \code{"bonus_buy_sticky_wilds"}).}
 
 \item{refresh}{Download again even if a cached copy exists.}
 }

@@ -16,7 +16,9 @@
 #'   \code{published}, \code{mode}, \code{paid_rounds}, \code{sessions},
 #'   \code{cost_per_round_credits}, \code{stated_rtp_percent},
 #'   \code{stated_rtp_source} (\code{game}: the demo states it; \code{studio}:
-#'   the studio's own game page, where the demo shows no RTP),
+#'   the studio's own game page, where the demo shows no RTP; both \code{NA}
+#'   where no figure is stated for the mode, as for the two bonus buys of The
+#'   Dog House Megaways),
 #'   \code{observed_return_percent}, \code{observed_return_ci95_low},
 #'   \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
 #'   \code{study_page}.
@@ -47,7 +49,7 @@ sa_studies <- function(source = NULL, refresh = FALSE) {
     }
     out <- as.data.frame(jsonlite::fromJSON(path), stringsAsFactors = FALSE)
   } else {
-    out <- utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8")
+    out <- utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8", na.strings = c("", "NA"))
   }
   if (!"study" %in% names(out)) {
     stop("The study list has no `study` column. ", sa_source_line(), call. = FALSE)

@@ -4,8 +4,8 @@
 # from GitHub (skipped offline).
 
 # What the live study pages print for "the middle 100-spin stretch",
-# read on slotaudit.com on 2026-12-19 and, for the two Dog House studies, 2026-12-20
-# (same table as the Python tests).
+# read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
+# and for The Dog House Megaways on 2026-12-21 (same table as the Python tests).
 PAGE_MIDDLE_100 <- data.frame(
   study = c("big-bass-bonanza-50000-standard-spins",
             "gates-of-olympus-1000-standard-v-ante",
@@ -21,11 +21,12 @@ PAGE_MIDDLE_100 <- data.frame(
             "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
             "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
             "the-dog-house-100000-standard-spins",
-            "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys"),
+            "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys",
+            "the-dog-house-megaways-50000-spins-2000-bonus-buys"),
   mode = c("standard", "standard", "ante", "standard", "ante", "standard", "ante",
            "standard", "ante", "standard", "standard", "standard", "ante",
-           "standard", "standard"),
-  page = c(74, 62, 61, 62, 58, 55, 51, 63, 58, 65, 66, 79, 69, 55, 55),
+           "standard", "standard", "standard"),
+  page = c(74, 62, 61, 62, 58, 55, 51, 63, 58, 65, 66, 79, 69, 55, 55, 64),
   stringsAsFactors = FALSE
 )
 
@@ -86,11 +87,33 @@ test_that("a demo without an RTP gives none, and the summary names the studio", 
   expect_equal(s$stated_rtp_percent[i], 96.51)
 })
 
+MEGAWAYS <- "the-dog-house-megaways-50000-spins-2000-bonus-buys"
+
+test_that("one studio figure for the whole game stands in the standard row only", {
+  local_real_data()
+  expect_message(r <- sa_stated_rtp(MEGAWAYS), "studio")
+  expect_length(r, 0)
+  s <- sa_studies()
+  rows <- s[s$study == MEGAWAYS, , drop = FALSE]
+  expect_equal(rows$mode, c("standard", "bonus_buy_raining_wilds", "bonus_buy_sticky_wilds"))
+  expect_equal(rows$stated_rtp_percent, c(96.55, NA, NA))
+  expect_equal(rows$stated_rtp_source, c("studio", NA, NA))
+})
+
+test_that("two buys at one price load as two modes", {
+  local_real_data()
+  raining <- sa_rounds(MEGAWAYS, mode = "bonus_buy_raining_wilds")
+  sticky <- sa_rounds(MEGAWAYS, mode = "bonus_buy_sticky_wilds")
+  expect_equal(nrow(raining), 1000)
+  expect_equal(nrow(sticky), 1000)
+  expect_equal(unique(c(raining$debit_credits, sticky$debit_credits)), 20)
+})
+
 test_that("summary.csv lists every study and the page figures", {
   local <- local_real_data()
   s <- sa_studies()
   expect_true("big-bass-bonanza-50000-standard-spins" %in% s$study)
-  if (local) expect_equal(length(unique(s$study)), 10)
+  if (local) expect_equal(length(unique(s$study)), 11)
   i <- which(s$study == "big-bass-bonanza-50000-standard-spins" & s$mode == "standard")
   expect_equal(floor(s$middle_100_spin_return_percent[i] + 0.5), 74)
 })

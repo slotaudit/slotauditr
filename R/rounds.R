@@ -16,7 +16,9 @@ new_sa_rounds <- function(df, study) {
 #' @param study The study folder name, as in the \code{study} column of
 #'   \code{\link{sa_studies}()}.
 #' @param mode Optional: only the rounds of this mode (\code{"standard"},
-#'   \code{"ante"}, \code{"bonus_buy"}, \code{"super_bonus_buy"}).
+#'   \code{"ante"}, \code{"bonus_buy"}, \code{"super_bonus_buy"}, and on The
+#'   Dog House Megaways its two bonus buys at one price,
+#'   \code{"bonus_buy_raining_wilds"} and \code{"bonus_buy_sticky_wilds"}).
 #' @param refresh Download again even if a cached copy exists.
 #'
 #' @return A data frame of class \code{sa_rounds} with the columns
@@ -79,9 +81,10 @@ print.sa_rounds <- function(x, ...) {
 #' Reads \code{manifest.json} of the study and returns the RTP in percent that
 #' the studio's demo states for each mode (\code{measurement.rtp.percentByMode}).
 #' The few fields needed are read with base R, so no JSON package is required.
-#' Where the demo shows no RTP (so far The Dog House), the vector is empty and a
-#' message says that the studio's own figure is in \code{\link{sa_studies}()},
-#' with \code{stated_rtp_source} \code{"studio"}.
+#' Where the demo shows no RTP (so far The Dog House and The Dog House
+#' Megaways), the vector is empty and a message says that the studio's own
+#' figure, where it gives one, is in \code{\link{sa_studies}()}, with
+#' \code{stated_rtp_source} \code{"studio"}.
 #'
 #' @inheritParams sa_rounds
 #' @return A named numeric vector, one value per mode, in percent; empty where
@@ -99,7 +102,7 @@ sa_stated_rtp <- function(study, refresh = FALSE) {
   block <- regmatches(text, regexpr("\"percentByMode\"\\s*:\\s*\\{[^}]*\\}", text))
   if (length(block) != 1L) {
     if (grepl("\"basis\"\\s*:\\s*\"unavailable\"", text)) {
-      message("The demo of ", study, " states no RTP; the studio's own figure is in ",
+      message("The demo of ", study, " states no RTP; where the studio gives one, it is in ",
               "sa_studies(), with stated_rtp_source \"studio\". ", sa_source_line(study))
       return(structure(numeric(0), names = character(0)))
     }

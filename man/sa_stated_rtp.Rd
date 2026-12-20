@@ -20,9 +20,10 @@ A named numeric vector, one value per mode, in percent; empty where
 Reads \code{manifest.json} of the study and returns the RTP in percent that
 the studio's demo states for each mode (\code{measurement.rtp.percentByMode}).
 The few fields needed are read with base R, so no JSON package is required.
-Where the demo shows no RTP (so far The Dog House), the vector is empty and a
-message says that the studio's own figure is in \code{\link{sa_studies}()},
-with \code{stated_rtp_source} \code{"studio"}.
+Where the demo shows no RTP (so far The Dog House and The Dog House
+Megaways), the vector is empty and a message says that the studio's own
+figure, where it gives one, is in \code{\link{sa_studies}()}, with
+\code{stated_rtp_source} \code{"studio"}.
 }
 \details{
 Source: \code{https://slotaudit.com/studies/<study>}.
