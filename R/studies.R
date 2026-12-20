@@ -15,6 +15,8 @@
 #'   \code{summary.csv}: \code{study}, \code{game}, \code{studio},
 #'   \code{published}, \code{mode}, \code{paid_rounds}, \code{sessions},
 #'   \code{cost_per_round_credits}, \code{stated_rtp_percent},
+#'   \code{stated_rtp_source} (\code{game}: the demo states it; \code{studio}:
+#'   the studio's own game page, where the demo shows no RTP),
 #'   \code{observed_return_percent}, \code{observed_return_ci95_low},
 #'   \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
 #'   \code{study_page}.
@@ -60,7 +62,7 @@ print.sa_studies <- function(x, ...) {
   cat("SlotAudit studies: ", length(studies), " studies, ", nrow(x),
       " study-mode rows\n", sep = "")
   plain <- as.data.frame(unclass(x), stringsAsFactors = FALSE)
-  cols <- intersect(c("study", "mode", "paid_rounds", "stated_rtp_percent",
+  cols <- intersect(c("study", "mode", "paid_rounds", "stated_rtp_percent", "stated_rtp_source",
                       "observed_return_percent", "middle_100_spin_return_percent"),
                     names(plain))
   print(plain[, cols, drop = FALSE], row.names = FALSE, ...)
