@@ -5,7 +5,8 @@
 
 # What the live study pages print for "the middle 100-spin stretch",
 # read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
-# and for The Dog House Megaways on 2026-12-21 (same table as the Python tests).
+# and for The Dog House Megaways and Starlight Princess on 2026-12-21 (same table as
+# the Python tests).
 PAGE_MIDDLE_100 <- data.frame(
   study = c("big-bass-bonanza-50000-standard-spins",
             "gates-of-olympus-1000-standard-v-ante",
@@ -16,6 +17,8 @@ PAGE_MIDDLE_100 <- data.frame(
             "gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
             "starlight-princess-1000-standard-v-ante-v-bonus-buy",
             "starlight-princess-1000-standard-v-ante-v-bonus-buy",
+            "starlight-princess-standard-v-ante-v-bonus-buy",
+            "starlight-princess-standard-v-ante-v-bonus-buy",
             "sugar-rush-1000-spins-v-two-bonus-buys",
             "sugar-rush-50000-spins-1000-bonus-buys",
             "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
@@ -24,9 +27,9 @@ PAGE_MIDDLE_100 <- data.frame(
             "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys",
             "the-dog-house-megaways-50000-spins-2000-bonus-buys"),
   mode = c("standard", "standard", "ante", "standard", "ante", "standard", "ante",
-           "standard", "ante", "standard", "standard", "standard", "ante",
-           "standard", "standard", "standard"),
-  page = c(74, 62, 61, 62, 58, 55, 51, 63, 58, 65, 66, 79, 69, 55, 55, 64),
+           "standard", "ante", "standard", "ante", "standard", "standard", "standard",
+           "ante", "standard", "standard", "standard"),
+  page = c(74, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58, 65, 66, 79, 69, 55, 55, 64),
   stringsAsFactors = FALSE
 )
 
@@ -113,7 +116,7 @@ test_that("summary.csv lists every study and the page figures", {
   local <- local_real_data()
   s <- sa_studies()
   expect_true("big-bass-bonanza-50000-standard-spins" %in% s$study)
-  if (local) expect_equal(length(unique(s$study)), 11)
+  if (local) expect_equal(length(unique(s$study)), 12)
   i <- which(s$study == "big-bass-bonanza-50000-standard-spins" & s$mode == "standard")
   expect_equal(floor(s$middle_100_spin_return_percent[i] + 0.5), 74)
 })
