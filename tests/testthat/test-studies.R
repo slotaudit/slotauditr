@@ -6,13 +6,15 @@
 # What the live study pages print for "the middle 100-spin stretch",
 # read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
 # for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on
-# 2026-12-21, and for the seven studies of 2026-12-23 on that day (same table as
+# 2026-12-21, and for the nine studies of 2026-12-23 on that day (same table as
 # the Python tests).
 PAGE_MIDDLE_100 <- data.frame(
   study = c("big-bass-bonanza-50000-standard-spins",
             "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
             "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
             "big-bass-splash-50000-spins-1000-bonus-buys",
+            "big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys",
+            "big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys",
             "bigger-bass-bonanza-100000-standard-spins",
             "bigger-bass-splash-standard-v-ante-v-two-bonus-buys",
             "bigger-bass-splash-standard-v-ante-v-two-bonus-buys",
@@ -30,6 +32,8 @@ PAGE_MIDDLE_100 <- data.frame(
             "sugar-rush-50000-spins-1000-bonus-buys",
             "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
             "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
+            "sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys",
+            "sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys",
             "the-dog-house-100000-standard-spins",
             "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys",
             "the-dog-house-megaways-50000-spins-2000-bonus-buys",
@@ -37,13 +41,13 @@ PAGE_MIDDLE_100 <- data.frame(
             "wolf-gold-100000-standard-spins",
             "wolf-gold-4-pack-50000-spins-1000-bonus-buys",
             "zeus-vs-hades-50000-hades-spins-v-two-bonus-buys"),
-  mode = c("standard", "standard", "ante", "standard", "standard", "standard", "ante",
+  mode = c("standard", "standard", "ante", "standard", "standard", "ante", "standard",
            "standard", "ante", "standard", "ante", "standard", "ante", "standard",
-           "ante", "standard", "ante", "standard", "standard", "standard", "ante",
-           "standard", "standard", "standard", "standard", "standard", "standard",
-           "standard"),
-  page = c(74, 64, 70, 58, 61, 58, 64, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58, 65, 66,
-           79, 69, 55, 55, 64, 54, 86, 78, 37),
+           "ante", "standard", "ante", "standard", "ante", "standard", "standard",
+           "standard", "ante", "standard", "ante", "standard", "standard", "standard",
+           "standard", "standard", "standard", "standard"),
+  page = c(74, 64, 70, 58, 60, 64, 61, 58, 64, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58,
+           65, 66, 79, 69, 70, 80, 55, 55, 64, 54, 86, 78, 37),
   stringsAsFactors = FALSE
 )
 
