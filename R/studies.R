@@ -6,9 +6,9 @@
 #' @param source Where the list comes from: a path or address of
 #'   \code{summary.csv} of the data repository. The default is the
 #'   \code{summary.csv} next to the data (see the package help for where
-#'   that is). Once SlotAudit serves it,
-#'   \code{"https://slotaudit.com/data/v1/studies.json"} can be given; a
-#'   \code{.json} source needs the \pkg{jsonlite} package.
+#'   that is). \code{"https://slotaudit.com/data/v1/studies.json"} reads the
+#'   list slotaudit.com itself serves; a \code{.json} source needs the
+#'   \pkg{jsonlite} package.
 #' @param refresh Download again even if a cached copy exists.
 #'
 #' @return A data frame of class \code{sa_studies} with the columns of
@@ -21,7 +21,10 @@
 #'   Dog House Megaways),
 #'   \code{observed_return_percent}, \code{observed_return_ci95_low},
 #'   \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
-#'   \code{study_page}.
+#'   \code{study_page}. The list slotaudit.com serves has no sessions and no
+#'   cost per round (both \code{NA}), gives the stated RTP only where the demo
+#'   states it, and has the middle stretch in whole percent, as the study page
+#'   prints it.
 #'
 #' @details Source: \url{https://slotaudit.com/studies}. Data CC BY 4.0.
 #' @examples
@@ -47,7 +50,7 @@ sa_studies <- function(source = NULL, refresh = FALSE) {
       stop("Reading a .json list needs the 'jsonlite' package; use summary.csv ",
            "or install jsonlite. ", sa_source_line(), call. = FALSE)
     }
-    out <- as.data.frame(jsonlite::fromJSON(path), stringsAsFactors = FALSE)
+    out <- sa_site_studies(jsonlite::fromJSON(path, simplifyVector = FALSE)$studies)
   } else {
     out <- utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8", na.strings = c("", "NA"))
   }
@@ -56,6 +59,26 @@ sa_studies <- function(source = NULL, refresh = FALSE) {
   }
   class(out) <- c("sa_studies", "data.frame")
   out
+}
+
+# The list slotaudit.com serves (/data/v1/studies.json) as rows of summary.csv, one per study and mode.
+sa_site_studies <- function(studies) {
+  num <- function(x) if (is.null(x)) NA_real_ else as.numeric(x)
+  rows <- lapply(studies, function(s) lapply(names(s$modes), function(mode) {
+    m <- s$modes[[mode]]
+    ci <- unlist(m$return_percent_interval_95)
+    stated <- num(m$stated_rtp_percent)
+    data.frame(
+      study = s$id, game = s$slot, studio = s$studio, published = s$published, mode = mode,
+      paid_rounds = as.integer(m$counted_rounds), sessions = NA_integer_,
+      cost_per_round_credits = NA_real_, stated_rtp_percent = stated,
+      stated_rtp_source = if (is.na(stated)) NA_character_ else "game",
+      observed_return_percent = num(m$observed_return_percent),
+      observed_return_ci95_low = num(ci[1]), observed_return_ci95_high = num(ci[2]),
+      middle_100_spin_return_percent = num(m$middle_100_spin_return_percent),
+      study_page = s$page, stringsAsFactors = FALSE)
+  }))
+  do.call(rbind, unlist(rows, recursive = FALSE))
 }
 
 #' @export

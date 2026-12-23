@@ -31,7 +31,7 @@ sa_simulate_sessions(r, spins = 100, n = 10000, seed = 1)   # resampled sessions
 
 | Function | What it does |
 |---|---|
-| `sa_studies(source)` | the list of studies (`summary.csv` now; pass `source = "https://slotaudit.com/data/v1/studies.json"` once it is live, needs jsonlite) |
+| `sa_studies(source)` | the list of studies: `summary.csv` of the data repository, or with `source = "https://slotaudit.com/data/v1/studies.json"` the list slotaudit.com serves (needs jsonlite); cached, `refresh = TRUE` reads it again |
 | `sa_rounds(study, mode)` | `rounds.csv`, downloaded once and cached in `tools::R_user_dir("slotauditr", "cache")` |
 | `sa_stated_rtp(study)` | the RTP per mode from `manifest.json` (no JSON package needed) |
 | `sa_return(rounds)` | paid back ÷ staked, in percent |
@@ -42,7 +42,9 @@ Where the files come from: the option `slotauditr.data`, then the environment va
 
 ## What was checked
 
-The functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) against all 13 study-mode combinations of the 8 published studies: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the rounded middle stretch equals what the study pages print, and the return equals `observedReturnPercent` of every `analysis.json` to 1e-6. `R CMD check --as-cran` passes on macOS, Windows and three Ubuntu versions in this repository's GitHub Actions.
+On 23 December 2026 the functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) on all 17 studies published by that day, 46 combinations of study and mode: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the return equals `observedReturnPercent` of every `analysis.json` to 1e-6, and the rounded middle stretch equals what the study pages print for all 25 standard and ante counts.
+
+At every push, this repository's GitHub Actions run `R CMD check --as-cran` on macOS, Windows and three Ubuntu versions, with tests that read every study in the data repository.
 
 Python counterpart: [`python/`](https://github.com/slotaudit/slotaudit-data/tree/main/python) in the data repository. Simulated sessions use R's random numbers, so they do not match the Python ones for the same seed.
 

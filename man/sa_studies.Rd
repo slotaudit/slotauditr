@@ -10,9 +10,9 @@ sa_studies(source = NULL, refresh = FALSE)
 \item{source}{Where the list comes from: a path or address of
 \code{summary.csv} of the data repository. The default is the
 \code{summary.csv} next to the data (see the package help for where
-that is). Once SlotAudit serves it,
-\code{"https://slotaudit.com/data/v1/studies.json"} can be given; a
-\code{.json} source needs the \pkg{jsonlite} package.}
+that is). \code{"https://slotaudit.com/data/v1/studies.json"} reads the
+list slotaudit.com itself serves; a \code{.json} source needs the
+\pkg{jsonlite} package.}
 
 \item{refresh}{Download again even if a cached copy exists.}
 }
@@ -27,7 +27,10 @@ where no figure is stated for the mode, as for the two bonus buys of The
 Dog House Megaways),
 \code{observed_return_percent}, \code{observed_return_ci95_low},
 \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
-\code{study_page}.
+\code{study_page}. The list slotaudit.com serves has no sessions and no
+cost per round (both \code{NA}), gives the stated RTP only where the demo
+states it, and has the middle stretch in whole percent, as the study page
+prints it.
 }
 \description{
 Reads the list of studies, one row per study and mode, with the RTP the

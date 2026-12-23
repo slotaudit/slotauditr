@@ -86,8 +86,14 @@ test_that("the return equals observedReturnPercent of analysis.json", {
 })
 
 test_that("the stated RTP is the manifest figure", {
-  local_real_data()
+  local <- local_real_data()
   expect_equal(sa_stated_rtp("big-bass-bonanza-50000-standard-spins"), c(standard = 96.71))
+  if (!local) return()
+  s <- sa_studies()
+  for (i in which(s$stated_rtp_source == "game")) {
+    expect_equal(sa_stated_rtp(s$study[i])[[s$mode[i]]], s$stated_rtp_percent[i],
+                 info = paste(s$study[i], s$mode[i]))
+  }
 })
 
 test_that("a demo without an RTP gives none, and the summary names the studio", {
@@ -126,9 +132,28 @@ test_that("summary.csv lists every study and the page figures", {
   local <- local_real_data()
   s <- sa_studies()
   expect_true("big-bass-bonanza-50000-standard-spins" %in% s$study)
-  if (local) expect_equal(length(unique(s$study)), 17)
+  if (local) {
+    # Every way of spinning in the data has its page figure in the table above, so no study goes unchecked.
+    spins <- s[!is.na(s$middle_100_spin_return_percent), ]
+    expect_setequal(paste(spins$study, spins$mode), paste(PAGE_MIDDLE_100$study, PAGE_MIDDLE_100$mode))
+  }
   i <- which(s$study == "big-bass-bonanza-50000-standard-spins" & s$mode == "standard")
   expect_equal(floor(s$middle_100_spin_return_percent[i] + 0.5), 74)
+})
+
+test_that("the list slotaudit.com serves carries the figures of summary.csv", {
+  skip_if_not_installed("jsonlite")
+  local_real_data()
+  site <- tryCatch(suppressMessages(sa_studies("https://slotaudit.com/data/v1/studies.json")),
+                   error = function(e) skip(conditionMessage(e)))
+  both <- merge(as.data.frame(unclass(sa_studies())), as.data.frame(unclass(site)), by = c("study", "mode"))
+  # The site may be a study ahead of the data repository, never behind it.
+  expect_equal(nrow(both), nrow(sa_studies()))
+  expect_equal(both$paid_rounds.x, both$paid_rounds.y)
+  expect_equal(both$observed_return_percent.x, both$observed_return_percent.y, tolerance = 1e-4)
+  game <- which(both$stated_rtp_source.x == "game")
+  expect_equal(both$stated_rtp_percent.x[game], both$stated_rtp_percent.y[game])
+  expect_equal(floor(both$middle_100_spin_return_percent.x + 0.5), both$middle_100_spin_return_percent.y)
 })
 
 test_that("a simulated 100-spin session median sits below its mean", {

@@ -1,0 +1,50 @@
+{
+ "source": "https://slotaudit.com",
+ "file": "studies",
+ "licence": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "count": 1,
+ "studies": [
+  {
+   "id": "demo-study",
+   "slot": "Demo",
+   "slot_slug": "demo",
+   "studio": "Demo Studio",
+   "page": "https://slotaudit.com/studies/demo-study",
+   "published": "2026-12-19",
+   "dataset_digest": "demo",
+   "files": {
+    "folder": "https://slotaudit.com/data/research/demo",
+    "rounds": "https://slotaudit.com/data/research/demo/rounds.csv",
+    "analysis": "https://slotaudit.com/data/research/demo/analysis.json",
+    "manifest": "https://slotaudit.com/data/research/demo/manifest.json"
+   },
+   "modes": {
+    "standard": {
+     "counted_rounds": 10,
+     "stated_rtp_percent": 96.5,
+     "observed_return_percent": 70,
+     "return_percent_interval_95": [
+      10,
+      200
+     ],
+     "middle_100_spin_return_percent": 63,
+     "share_of_100_spin_stretches_ahead": 0.2
+    },
+    "ante": {
+     "counted_rounds": 4,
+     "stated_rtp_percent": null,
+     "observed_return_percent": 50,
+     "return_percent_interval_95": [
+      0,
+      100
+     ],
+     "middle_100_spin_return_percent": null,
+     "share_of_100_spin_stretches_ahead": null
+    }
+   }
+  }
+ ]
+}

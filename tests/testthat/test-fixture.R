@@ -14,6 +14,22 @@ test_that("sa_studies reads summary.csv and names the study page", {
   expect_output(print(s), "https://slotaudit.com/studies", fixed = TRUE)
 })
 
+test_that("sa_studies reads the list slotaudit.com serves as the same columns", {
+  skip_if_not_installed("jsonlite")
+  site <- sa_studies(testthat::test_path("fixtures", "studies.json"))
+  csv <- sa_studies(testthat::test_path("fixtures", "summary.csv"))
+  expect_s3_class(site, "sa_studies")
+  expect_equal(names(site), names(csv))
+  same <- c("study", "game", "studio", "published", "mode", "paid_rounds", "observed_return_percent",
+            "observed_return_ci95_low", "observed_return_ci95_high", "study_page")
+  expect_equal(as.list(site)[same], as.list(csv)[same])
+  # In this list a mode whose RTP the demo does not state is null, and so is a stretch the page does not print.
+  expect_equal(site$stated_rtp_percent, c(96.5, NA))
+  expect_equal(site$stated_rtp_source, c("game", NA))
+  expect_equal(site$middle_100_spin_return_percent, c(63, NA))
+  expect_output(print(site), "1 studies, 2 study-mode rows", fixed = TRUE)
+})
+
 test_that("sa_studies refuses a json list when jsonlite is missing", {
   skip_if(requireNamespace("jsonlite", quietly = TRUE))
   tmp <- tempfile(fileext = ".json")
