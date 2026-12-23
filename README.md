@@ -42,7 +42,7 @@ Where the files come from: the option `slotauditr.data`, then the environment va
 
 ## What was checked
 
-On 23 December 2026 the functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) on all 17 studies published by that day, 46 combinations of study and mode: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the return equals `observedReturnPercent` of every `analysis.json` to 1e-6, and the rounded middle stretch equals what the study pages print for all 25 standard and ante counts.
+On 23 December 2026 the functions were run in R 4.6.0 under webR (R compiled to WebAssembly, run from Node) on all 17 studies of data version 1.5.0, 46 combinations of study and mode: the return, the middle 100-spin stretch and the stated RTP equal the Python package's values (differences below 1e-8), the return equals `observedReturnPercent` of every `analysis.json` to 1e-6, and the rounded middle stretch equals what the study pages print for all 25 standard and ante counts.
 
 At every push, this repository's GitHub Actions run `R CMD check --as-cran` on macOS, Windows and three Ubuntu versions, with tests that read every study in the data repository.
 

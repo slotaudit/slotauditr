@@ -6,7 +6,7 @@
 # What the live study pages print for "the middle 100-spin stretch",
 # read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
 # for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on
-# 2026-12-21, and for the four studies of 2026-12-23 on that day (same table as the
+# 2026-12-21, and for the six studies of 2026-12-23 on that day (same table as the
 # Python tests).
 PAGE_MIDDLE_100 <- data.frame(
   study = c("big-bass-bonanza-50000-standard-spins",
@@ -33,13 +33,15 @@ PAGE_MIDDLE_100 <- data.frame(
             "the-dog-house-100000-standard-spins",
             "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys",
             "the-dog-house-megaways-50000-spins-2000-bonus-buys",
+            "wild-west-gold-50000-spins-1000-bonus-buys",
+            "wolf-gold-100000-standard-spins",
             "zeus-vs-hades-50000-hades-spins-v-two-bonus-buys"),
   mode = c("standard", "standard", "ante", "standard", "standard", "standard", "ante",
            "standard", "ante", "standard", "ante", "standard", "ante", "standard",
            "ante", "standard", "ante", "standard", "standard", "standard", "ante",
-           "standard", "standard", "standard", "standard"),
+           "standard", "standard", "standard", "standard", "standard", "standard"),
   page = c(74, 64, 70, 58, 61, 58, 64, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58, 65, 66,
-           79, 69, 55, 55, 64, 37),
+           79, 69, 55, 55, 64, 54, 86, 37),
   stringsAsFactors = FALSE
 )
 
