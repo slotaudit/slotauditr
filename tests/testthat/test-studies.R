@@ -5,12 +5,17 @@
 
 # What the live study pages print for "the middle 100-spin stretch",
 # read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
-# and for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on
-# 2026-12-21 (same table as the Python tests).
+# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on
+# 2026-12-21, and for the four studies of 2026-12-23 on that day (same table as the
+# Python tests).
 PAGE_MIDDLE_100 <- data.frame(
   study = c("big-bass-bonanza-50000-standard-spins",
             "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
             "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
+            "big-bass-splash-50000-spins-1000-bonus-buys",
+            "bigger-bass-bonanza-100000-standard-spins",
+            "bigger-bass-splash-standard-v-ante-v-two-bonus-buys",
+            "bigger-bass-splash-standard-v-ante-v-two-bonus-buys",
             "gates-of-olympus-1000-standard-v-ante",
             "gates-of-olympus-1000-standard-v-ante",
             "gates-of-olympus-standard-v-ante-v-bonus-buy",
@@ -27,11 +32,14 @@ PAGE_MIDDLE_100 <- data.frame(
             "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
             "the-dog-house-100000-standard-spins",
             "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys",
-            "the-dog-house-megaways-50000-spins-2000-bonus-buys"),
-  mode = c("standard", "standard", "ante", "standard", "ante", "standard", "ante",
+            "the-dog-house-megaways-50000-spins-2000-bonus-buys",
+            "zeus-vs-hades-50000-hades-spins-v-two-bonus-buys"),
+  mode = c("standard", "standard", "ante", "standard", "standard", "standard", "ante",
            "standard", "ante", "standard", "ante", "standard", "ante", "standard",
-           "standard", "standard", "ante", "standard", "standard", "standard"),
-  page = c(74, 64, 70, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58, 65, 66, 79, 69, 55, 55, 64),
+           "ante", "standard", "ante", "standard", "standard", "standard", "ante",
+           "standard", "standard", "standard", "standard"),
+  page = c(74, 64, 70, 58, 61, 58, 64, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58, 65, 66,
+           79, 69, 55, 55, 64, 37),
   stringsAsFactors = FALSE
 )
 
@@ -118,7 +126,7 @@ test_that("summary.csv lists every study and the page figures", {
   local <- local_real_data()
   s <- sa_studies()
   expect_true("big-bass-bonanza-50000-standard-spins" %in% s$study)
-  if (local) expect_equal(length(unique(s$study)), 13)
+  if (local) expect_equal(length(unique(s$study)), 17)
   i <- which(s$study == "big-bass-bonanza-50000-standard-spins" & s$mode == "standard")
   expect_equal(floor(s$middle_100_spin_return_percent[i] + 0.5), 74)
 })

@@ -81,8 +81,8 @@ print.sa_rounds <- function(x, ...) {
 #' Reads \code{manifest.json} of the study and returns the RTP in percent that
 #' the studio's demo states for each mode (\code{measurement.rtp.percentByMode}).
 #' The few fields needed are read with base R, so no JSON package is required.
-#' Where the demo shows no RTP (so far The Dog House and The Dog House
-#' Megaways), the vector is empty and a message says that the studio's own
+#' Where the demo states no RTP per mode (The Dog House, for example),
+#' the vector is empty and a message says that the studio's own
 #' figure, where it gives one, is in \code{\link{sa_studies}()}, with
 #' \code{stated_rtp_source} \code{"studio"}.
 #'
@@ -102,7 +102,7 @@ sa_stated_rtp <- function(study, refresh = FALSE) {
   block <- regmatches(text, regexpr("\"percentByMode\"\\s*:\\s*\\{[^}]*\\}", text))
   if (length(block) != 1L) {
     if (grepl("\"basis\"\\s*:\\s*\"unavailable\"", text)) {
-      message("The demo of ", study, " states no RTP; where the studio gives one, it is in ",
+      message("The demo of ", study, " states no RTP per mode; where the studio gives one, it is in ",
               "sa_studies(), with stated_rtp_source \"studio\". ", sa_source_line(study))
       return(structure(numeric(0), names = character(0)))
     }
