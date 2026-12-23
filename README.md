@@ -1,15 +1,14 @@
 # slotauditr
 
-Not on CRAN: install it from GitHub, as below.
-
-Read and replay the open round-by-round data of [SlotAudit](https://slotaudit.com/studies): every paid round of online slots, counted in the studios' official demos, with the RTP each demo states. Base R only, no dependencies.
+Read and replay the open round-by-round data of SlotAudit (https://slotaudit.com/studies): every paid round of online slots, counted in the studios' official demos, with the RTP stated for each game. Base R only, no dependencies.
 
 The source to credit is always the study page, `https://slotaudit.com/studies/<study>`. Data: CC BY 4.0 ([slotaudit/slotaudit-data](https://github.com/slotaudit/slotaudit-data)). Amounts are demo credits, not money. A count is one sample, not proof of a game's true return and not a statement about any casino.
 
 ## Install
 
+Not on CRAN yet; install it from GitHub:
+
 ```r
-# from GitHub (needs the repository to exist)
 remotes::install_github("slotaudit/slotauditr")
 # later, from R-universe: see R-UNIVERSE.md
 ```
