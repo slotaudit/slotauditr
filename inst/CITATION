@@ -4,10 +4,10 @@ bibentry(
   author = person("Matze", "Karajanov", comment = c(ORCID = "0009-0004-4790-4717")),
   organization = "SlotAudit",
   year = "2026",
-  note = "R package version 0.1.1",
+  note = "R package version 0.2.0",
   url = "https://github.com/slotaudit/slotauditr",
   doi = "10.5281/zenodo.25420246",
-  textVersion = "Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round Data of SlotAudit. R package version 0.1.1. https://github.com/slotaudit/slotauditr. https://doi.org/10.5281/zenodo.25420246"
+  textVersion = "Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round Data of SlotAudit. R package version 0.2.0. https://github.com/slotaudit/slotauditr. https://doi.org/10.5281/zenodo.25420246"
 )
 
 bibentry(

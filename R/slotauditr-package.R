@@ -13,9 +13,14 @@
 #' \code{slotauditr.data}, the environment variable \code{SLOTAUDIT_DATA}
 #' (a folder, for example a checkout of
 #' \url{https://github.com/slotaudit/slotaudit-data}, or an https address),
-#' then the repository on GitHub. Downloads are cached in
-#' \code{tools::R_user_dir("slotauditr", "cache")}; set the option
-#' \code{slotauditr.cache} to use another folder.
+#' then the repository on GitHub. Downloads are kept for the R session only;
+#' set the option \code{slotauditr.cache} to a folder of your own to keep them
+#' longer. If a file on the web is missing or has changed, the functions that
+#' read it say so in a message and return \code{NULL}.
+#'
+#' Two data sets need no connection: \code{\link{big_bass_bonanza}} (one study,
+#' 50,000 counted spins) and \code{\link{slot_studies}} (all studies of release
+#' 1.6.0, one row per way of playing).
 #'
 #' @keywords internal
 "_PACKAGE"

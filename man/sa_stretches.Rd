@@ -23,7 +23,9 @@ dropped) and returns each run's return in percent of its cost, sorted.
 Source: \code{https://slotaudit.com/studies/<study>}.
 }
 \examples{
-d <- data.frame(mode = "standard", debit_credits = rep(1, 6),
-                return_credits = c(0, 0, 3, 0, 1, 0))
-unclass(sa_stretches(d, size = 3))
+s <- sa_stretches(big_bass_bonanza, size = 100)
+s
+
+# The share of 100-spin stretches that paid back more than they cost.
+mean(s > 100)
 }

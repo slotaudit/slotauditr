@@ -47,9 +47,10 @@ print.sa_figure <- function(x, ...) {
 #' @details Source: \code{https://slotaudit.com/studies/<study>}. A count is
 #'   one sample, not proof of a game's true return.
 #' @examples
-#' d <- data.frame(mode = "standard", debit_credits = c(1, 1, 1, 1),
-#'                 return_credits = c(0, 0, 0, 2))
-#' as.numeric(sa_return(d))
+#' sa_return(big_bass_bonanza)
+#'
+#' # The bare number, for one session.
+#' as.numeric(sa_return(subset(big_bass_bonanza, session == 1)))
 #' @export
 sa_return <- function(rounds) {
   sa_check_rounds(rounds)
@@ -70,9 +71,11 @@ sa_return <- function(rounds) {
 #' @return A sorted numeric vector of class \code{sa_stretches}.
 #' @details Source: \code{https://slotaudit.com/studies/<study>}.
 #' @examples
-#' d <- data.frame(mode = "standard", debit_credits = rep(1, 6),
-#'                 return_credits = c(0, 0, 3, 0, 1, 0))
-#' unclass(sa_stretches(d, size = 3))
+#' s <- sa_stretches(big_bass_bonanza, size = 100)
+#' s
+#'
+#' # The share of 100-spin stretches that paid back more than they cost.
+#' mean(s > 100)
 #' @export
 sa_stretches <- function(rounds, size = 100) {
   sa_check_rounds(rounds)
@@ -119,17 +122,17 @@ print.sa_stretches <- function(x, ...) {
 #'   page.
 #' @details Source: \code{https://slotaudit.com/studies/<study>}.
 #' @examples
-#' d <- data.frame(mode = "standard", debit_credits = rep(1, 6),
-#'                 return_credits = c(0, 0, 3, 0, 1, 0))
-#' as.numeric(sa_middle_stretch(d, size = 3))
+#' sa_middle_stretch(big_bass_bonanza)
+#' sa_middle_stretch(big_bass_bonanza, size = 1000)
 #' @export
 sa_middle_stretch <- function(rounds, size = 100) {
   s <- sa_stretches(rounds, size)
   new_sa_figure(sa_quantile(as.numeric(unclass(s)), 0.5),
                 paste0("Middle ", size, "-spin stretch (median)"), rounds,
-                paste0("of ", length(s), " consecutive runs of ", size, " paid rounds, mode ",
-                       attr(s, "mode"), "; the study page prints ",
-                       sa_page_round(sa_quantile(as.numeric(unclass(s)), 0.5)), "%"))
+                paste0("of ", length(s), " consecutive runs of ", size, " paid rounds, mode ", attr(s, "mode"),
+                       if (size == 100) {
+                         paste0("; the study page prints ", sa_page_round(sa_quantile(as.numeric(unclass(s)), 0.5)), "%")
+                       }))
 }
 
 #' Simulate sessions by resampling the counted rounds
@@ -147,9 +150,7 @@ sa_middle_stretch <- function(rounds, size = 100) {
 #' @return A sorted numeric vector of class \code{sa_simulation}.
 #' @details Source: \code{https://slotaudit.com/studies/<study>}.
 #' @examples
-#' d <- data.frame(mode = "standard", debit_credits = rep(1, 6),
-#'                 return_credits = c(0, 0, 3, 0, 1, 0))
-#' unclass(sa_simulate_sessions(d, spins = 4, n = 5, seed = 1))
+#' sa_simulate_sessions(big_bass_bonanza, spins = 200, n = 1000, seed = 1)
 #' @export
 sa_simulate_sessions <- function(rounds, spins = 100, n = 10000, seed = NULL) {
   sa_check_rounds(rounds)

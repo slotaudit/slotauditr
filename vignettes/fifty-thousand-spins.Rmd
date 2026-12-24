@@ -1,0 +1,113 @@
+---
+title: "Fifty thousand spins, one by one"
+author: "Matze Karajanov"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Fifty thousand spins, one by one}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::knit_hooks$set(tight = function(before, options, envir) if (before) par(mar = c(4.2, 6, 0.8, 1), mgp = c(2.7, 0.7, 0)))
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", tight = TRUE, fig.cap = "", fig.width = 7, fig.height = 3.6, dpi = 96)
+```
+
+In December 2026 I counted 50,000 spins of the slot Big Bass Bonanza in the studio's own free demo, and kept what each one cost and what it paid back. They come with this package, so nothing below needs a connection. The credits are play money.
+
+```{r}
+library(slotauditr)
+big_bass_bonanza
+```
+
+## What did the spins pay back?
+
+```{r}
+sa_return(big_bass_bonanza)
+```
+
+The demo states 96.71%. My count came out lower, and that proves less than it seems. The 95% range around the count holds the stated figure:
+
+```{r}
+subset(as.data.frame(slot_studies), game == "Big Bass Bonanza",
+       c(stated_rtp_percent, observed_return_percent, observed_return_ci95_low, observed_return_ci95_high))
+```
+
+## What does one spin do?
+
+```{r}
+times <- with(big_bass_bonanza, return_credits / debit_credits)
+c(nothing = mean(times == 0), part = mean(times > 0 & times < 1), its_cost = mean(times == 1), more = mean(times > 1))
+median(times)
+mean(times)
+```
+
+The middle spin pays nothing. The average spin pays back 91% of its cost. Both are true, and the gap between them is what these rows are good for.
+
+## Who carries the average?
+
+```{r}
+best <- sort(times, decreasing = TRUE)
+sum(best[1:500]) / sum(best)
+```
+
+The best 500 spins, one in a hundred, hold `r round(100 * sum(best[1:500]) / sum(best))`% of all the money that came back. The largest one paid `r format(best[1], big.mark = ",")` times its cost.
+
+```{r tail, fig.alt = "Share of spins that paid back at least a given multiple of their cost, on two logarithmic axes. The line slopes down slowly, from about one spin in eight at the smallest win to one spin in 50,000 at the largest."}
+x <- sort(unique(times[times > 0]))
+share <- vapply(x, function(at) mean(times >= at), numeric(1))
+plot(x, share, log = "xy", type = "s", lwd = 2, yaxt = "n", ylab = "",
+     xlab = "Spins that paid back at least this many times their cost")
+axis(2, at = 1 / c(10, 100, 1000, 10000), labels = c("1 in 10", "1 in 100", "1 in 1,000", "1 in 10,000"), las = 1)
+```
+
+On these axes a bell curve would fall off a cliff. This is a slope: very large wins are rare, and they still turn up.
+
+## How many spins does the average need?
+
+```{r running, fig.alt = "The return of all spins so far, against the number of spins on a logarithmic axis. The line swings widely in the first thousand spins, calms down slowly and ends at 91 percent, below the dashed line of the stated 96.71 percent."}
+running <- with(big_bass_bonanza, 100 * cumsum(return_credits) / cumsum(debit_credits))
+plot(100:50000, running[100:50000], log = "x", type = "l", lwd = 2, las = 1,
+     xlab = "Spins so far", ylab = "Paid back so far, in percent")
+abline(h = 96.71, lty = 2, col = "blue")
+text(100, 96.71, "stated: 96.71", col = "blue", adj = c(0, -0.6))
+```
+
+```{r}
+round(running[c(100, 1000, 10000, 50000)], 1)
+```
+
+After 50,000 spins it still moves: the largest spin alone is worth `r round(100 * best[1] / 50000, 1)` points of the final figure.
+
+## What do 100 spins do?
+
+```{r}
+stretches <- sa_stretches(big_bass_bonanza, size = 100)
+stretches
+mean(stretches > 100)
+```
+
+```{r stretches, fig.alt = "Histogram of the return of 500 runs of 100 spins. Most runs paid back less than they cost; a long tail to the right holds the few that paid back several times their cost."}
+hist(as.numeric(stretches), breaks = 60, col = "gold", las = 1, main = "",
+     xlab = "What 100 spins paid back, in percent of their cost", ylab = "Runs of 100 spins")
+abline(v = 100, lty = 2, col = "blue")
+text(100, 50, "money back", col = "blue", adj = c(-0.1, 0.5))
+```
+
+The middle run of 100 spins paid back `r round(median(stretches))`% of its cost, and `r round(100 * mean(stretches > 100))` in 100 ended ahead.
+
+## Does a 95% range hold what it promises?
+
+The other data set, `slot_studies`, has one row for each of the 59 ways of playing in my first 22 studies. For 56 of them the studio states the return, so somebody else has written down the right answer.
+
+```{r}
+inside <- with(slot_studies, stated_rtp_percent >= observed_return_ci95_low &
+                             stated_rtp_percent <= observed_return_ci95_high)
+table(inside)
+```
+
+A range that holds the truth 95 times in 100 would miss about 3 of 56. Mine miss 11. They come from drawing whole sessions again at random, and no draw can hold a large win that never landed, so on data like this they tend to sit too low. If you teach intervals: build a better one, and mark it against the stated figures.
+
+## What the spins cannot tell
+
+They are demo spins of one game. They do not prove its true return, and they say nothing about the version a casino runs. `sa_studies()` lists every study there is today and `sa_rounds()` reads its rounds; each one has a page at <https://slotaudit.com/studies>, and the method is at <https://slotaudit.com/methodology>. If you use the data, name SlotAudit and link the study page.

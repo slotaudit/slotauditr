@@ -1,7 +1,7 @@
 # These tests mirror the Python tests of the data repository
 # (python/tests/test_slotaudit.py). They read the full files: from the folder in
 # SLOTAUDIT_DATA when it is set (a checkout of slotaudit/slotaudit-data), else
-# from GitHub (skipped offline).
+# from GitHub (skipped offline and on CRAN).
 
 # What the live study pages print for "the middle 100-spin stretch",
 # read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
@@ -48,6 +48,7 @@ local_real_data <- function(env = parent.frame()) {
   if (nzchar(local) && !sa_is_url_test(local)) {
     old <- options(slotauditr.data = local, slotauditr.cache = tempfile("sa-cache"))
   } else {
+    testthat::skip_on_cran()
     testthat::skip_if_offline("raw.githubusercontent.com")
     old <- options(slotauditr.data = NULL, slotauditr.cache = tempfile("sa-cache"))
   }
@@ -143,9 +144,10 @@ test_that("summary.csv lists every study and the page figures", {
 
 test_that("the list slotaudit.com serves carries the figures of summary.csv", {
   skip_if_not_installed("jsonlite")
+  skip_on_cran()
   local_real_data()
-  site <- tryCatch(suppressMessages(sa_studies("https://slotaudit.com/data/v1/studies.json")),
-                   error = function(e) skip(conditionMessage(e)))
+  site <- suppressMessages(sa_studies("https://slotaudit.com/data/v1/studies.json"))
+  skip_if(is.null(site), "slotaudit.com did not answer")
   both <- merge(as.data.frame(unclass(sa_studies())), as.data.frame(unclass(site)), by = c("study", "mode"))
   # The site may be a study ahead of the data repository, never behind it.
   expect_equal(nrow(both), nrow(sa_studies()))
@@ -163,4 +165,14 @@ test_that("a simulated 100-spin session median sits below its mean", {
   v <- as.numeric(sims)
   expect_lt(abs(mean(v) - as.numeric(sa_return(r))), 5)
   expect_lt(slotauditr:::sa_quantile(v, 0.5), mean(v))
+})
+
+test_that("the two data sets are the files of release 1.6.0", {
+  local <- local_real_data()
+  expect_equal(big_bass_bonanza, sa_rounds("big-bass-bonanza-50000-standard-spins"))
+  # The repository may be studies ahead of the release; a published study does not change.
+  now <- sa_studies()
+  now$game <- gsub("\u2013", "-", now$game)
+  now <- now[match(paste(slot_studies$study, slot_studies$mode), paste(now$study, now$mode)), ]
+  expect_equal(as.list(slot_studies), as.list(now))
 })

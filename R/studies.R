@@ -9,7 +9,7 @@
 #'   that is). \code{"https://slotaudit.com/data/v1/studies.json"} reads the
 #'   list slotaudit.com itself serves; a \code{.json} source needs the
 #'   \pkg{jsonlite} package.
-#' @param refresh Download again even if a cached copy exists.
+#' @param refresh Download again, even if this session already did.
 #'
 #' @return A data frame of class \code{sa_studies} with the columns of
 #'   \code{summary.csv}: \code{study}, \code{game}, \code{studio},
@@ -24,39 +24,39 @@
 #'   \code{study_page}. The list slotaudit.com serves has no sessions and no
 #'   cost per round (both \code{NA}), gives the stated RTP only where the demo
 #'   states it, and has the middle stretch in whole percent, as the study page
-#'   prints it.
+#'   prints it. If the list cannot be downloaded or read, a message says why
+#'   and the result is \code{NULL}.
 #'
-#' @details Source: \url{https://slotaudit.com/studies}. Data CC BY 4.0.
+#' @details Source: \url{https://slotaudit.com/studies}. Data CC BY 4.0. The
+#'   list of release 1.6.0 comes with the package: \code{\link{slot_studies}}.
 #' @examples
-#' \dontrun{
-#' sa_studies()
+#' \donttest{
+#' studies <- sa_studies()
 #' }
 #' @export
 sa_studies <- function(source = NULL, refresh = FALSE) {
   if (is.null(source)) source <- paste0(sa_data_source(), "/summary.csv")
-  path <- source
-  if (sa_is_url(source)) {
-    base <- sub("/[^/]*$", "", source)
-    file <- sub("^.*/", "", source)
-    if (!grepl("^[A-Za-z0-9._-]+$", file)) {
-      stop("`source` must end in a file name. ", sa_source_line(), call. = FALSE)
+  file <- basename(source)
+  if (sa_is_url(source) && !grepl("^[A-Za-z0-9._-]+$", file)) {
+    stop("`source` must end in a file name. ", sa_source_line(), call. = FALSE)
+  }
+  json <- grepl("\\.json$", file, ignore.case = TRUE)
+  if (json && !requireNamespace("jsonlite", quietly = TRUE)) {
+    stop("Reading a .json list needs the 'jsonlite' package; use summary.csv ",
+         "or install jsonlite. ", sa_source_line(), call. = FALSE)
+  }
+  out <- sa_read(file, source = dirname(source), refresh = refresh, read = function(path) {
+    out <- if (json) {
+      sa_site_studies(jsonlite::fromJSON(path, simplifyVector = FALSE)$studies)
+    } else {
+      utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8", na.strings = c("", "NA"))
     }
-    path <- sa_fetch(file, source = base, refresh = refresh)
-  } else if (!file.exists(path)) {
-    stop("File not found: ", path, ". ", sa_source_line(), call. = FALSE)
-  }
-  if (grepl("\\.json$", path, ignore.case = TRUE)) {
-    if (!requireNamespace("jsonlite", quietly = TRUE)) {
-      stop("Reading a .json list needs the 'jsonlite' package; use summary.csv ",
-           "or install jsonlite. ", sa_source_line(), call. = FALSE)
+    if (!"study" %in% names(out)) {
+      stop("The study list has no `study` column. ", sa_source_line(), call. = FALSE)
     }
-    out <- sa_site_studies(jsonlite::fromJSON(path, simplifyVector = FALSE)$studies)
-  } else {
-    out <- utils::read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8", na.strings = c("", "NA"))
-  }
-  if (!"study" %in% names(out)) {
-    stop("The study list has no `study` column. ", sa_source_line(), call. = FALSE)
-  }
+    out
+  })
+  if (is.null(out)) return(invisible(NULL))
   class(out) <- c("sa_studies", "data.frame")
   out
 }

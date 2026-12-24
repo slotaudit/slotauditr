@@ -31,9 +31,10 @@ sa_data_source <- function() {
 
 sa_is_url <- function(x) grepl("^https?://", x)
 
+# Downloads are kept for the R session; the option slotauditr.cache names a folder that keeps them longer.
 sa_cache_dir <- function() {
   dir <- getOption("slotauditr.cache")
-  if (is.null(dir) || !nzchar(dir)) dir <- tools::R_user_dir("slotauditr", "cache")
+  if (is.null(dir) || !nzchar(dir)) dir <- file.path(tempdir(), "slotauditr")
   dir
 }
 
@@ -62,8 +63,19 @@ sa_fetch <- function(rel, source = sa_data_source(), refresh = FALSE, study = NU
          ". ", sa_source_line(study), call. = FALSE)
   }
   file.copy(tmp, path, overwrite = TRUE)
-  message("slotauditr: downloaded ", rel, " and cached it. ", sa_source_line(study))
+  message("slotauditr: downloaded ", rel, ". ", sa_source_line(study))
   path
+}
+
+# Reads the file `rel` with the function `read`. In a local folder a missing or broken file is an
+# error. On the web it gives a message and NULL, as CRAN asks of packages that use Internet resources.
+sa_read <- function(rel, read, source = sa_data_source(), refresh = FALSE, study = NULL) {
+  if (!sa_is_url(source)) return(read(sa_fetch(rel, source, study = study)))
+  tryCatch(suppressWarnings(read(sa_fetch(rel, source, refresh, study))), error = function(e) {
+    unlink(file.path(sa_cache_dir(), rel))
+    message("slotauditr: nothing was read. ", conditionMessage(e))
+    NULL
+  })
 }
 
 # Quantile with linear interpolation between the two nearest values: the rule

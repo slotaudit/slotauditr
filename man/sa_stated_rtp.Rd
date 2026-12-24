@@ -10,11 +10,12 @@ sa_stated_rtp(study, refresh = FALSE)
 \item{study}{The study folder name, as in the \code{study} column of
 \code{\link{sa_studies}()}.}
 
-\item{refresh}{Download again even if a cached copy exists.}
+\item{refresh}{Download again, even if this session already did.}
 }
 \value{
 A named numeric vector, one value per mode, in percent; empty where
-  the demo states none.
+  the demo states none. If the file cannot be downloaded or read, a message
+  says why and the result is \code{NULL}.
 }
 \description{
 Reads \code{manifest.json} of the study and returns the RTP in percent that
@@ -29,7 +30,7 @@ figure, where it gives one, is in \code{\link{sa_studies}()}, with
 Source: \code{https://slotaudit.com/studies/<study>}.
 }
 \examples{
-\dontrun{
+\donttest{
 sa_stated_rtp("big-bass-bonanza-50000-standard-spins")
 }
 }

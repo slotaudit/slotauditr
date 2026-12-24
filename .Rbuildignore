@@ -2,6 +2,8 @@
 ^R-UNIVERSE\.md$
 ^packages\.json$
 ^\.github$
-^README\.md$
 ^CITATION\.cff$
 ^\.zenodo\.json$
+^cran-comments\.md$
+^data-raw$
+^\.gitattributes$

@@ -13,7 +13,7 @@ sa_middle_stretch(rounds, size = 100)
 }
 \value{
 A number of class \code{sa_figure}; printing it names the study
-page.
+  page.
 }
 \description{
 The median (linear interpolation) of the returns of consecutive runs of
@@ -26,7 +26,6 @@ wins carry much of the return.
 Source: \code{https://slotaudit.com/studies/<study>}.
 }
 \examples{
-d <- data.frame(mode = "standard", debit_credits = rep(1, 6),
-                return_credits = c(0, 0, 3, 0, 1, 0))
-as.numeric(sa_middle_stretch(d, size = 3))
+sa_middle_stretch(big_bass_bonanza)
+sa_middle_stretch(big_bass_bonanza, size = 1000)
 }

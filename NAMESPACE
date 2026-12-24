@@ -2,9 +2,9 @@
 
 S3method(print,sa_figure)
 S3method(print,sa_rounds)
+S3method(print,sa_simulation)
 S3method(print,sa_stretches)
 S3method(print,sa_studies)
-S3method(print,sa_simulation)
 export(sa_middle_stretch)
 export(sa_return)
 export(sa_rounds)

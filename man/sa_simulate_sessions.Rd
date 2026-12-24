@@ -29,7 +29,5 @@ R's, so results do not match the Python package's for the same seed.
 Source: \code{https://slotaudit.com/studies/<study>}.
 }
 \examples{
-d <- data.frame(mode = "standard", debit_credits = rep(1, 6),
-                return_credits = c(0, 0, 3, 0, 1, 0))
-unclass(sa_simulate_sessions(d, spins = 4, n = 5, seed = 1))
+sa_simulate_sessions(big_bass_bonanza, spins = 200, n = 1000, seed = 1)
 }

@@ -55,6 +55,68 @@ test_that("a missing file says where the source is", {
   expect_error(sa_rounds("no-such-study"), "https://slotaudit.com/studies/no-such-study", fixed = TRUE)
 })
 
+test_that("a source on the web that is missing or has changed gives a message and NULL", {
+  cache <- tempfile("sa-cache")
+  old <- options(slotauditr.data = "https://localhost:9/none", slotauditr.cache = cache)
+  withr::defer(options(old))
+  put <- function(file, lines) {
+    dir.create(file.path(cache, dirname(file)), recursive = TRUE, showWarnings = FALSE)
+    writeLines(lines, file.path(cache, file))
+  }
+  # Files that arrived as an error page, or with other columns than before.
+  put("studies/demo-study/rounds.csv", "<html>Not found</html>")
+  put("studies/other-study/rounds.csv", c("a,b,c,d,e,f", "standard,1,1,1,0,0"))
+  put("studies/demo-study/manifest.json", "{}")
+  put("summary.csv", c("name", "x"))
+  expect_message(r <- sa_rounds("demo-study"), "https://slotaudit.com/studies/demo-study", fixed = TRUE)
+  expect_null(r)
+  expect_message(r <- sa_rounds("other-study"), "expected columns")
+  expect_null(r)
+  expect_message(p <- sa_stated_rtp("demo-study"), "percentByMode")
+  expect_null(p)
+  expect_message(s <- sa_studies(), "no `study` column", fixed = TRUE)
+  expect_null(s)
+  # What could not be read is not kept.
+  expect_length(list.files(cache, recursive = TRUE), 0)
+})
+
+test_that("a download that fails gives a message and NULL", {
+  skip_on_cran()
+  old <- options(slotauditr.data = "https://localhost:9/none", slotauditr.cache = tempfile("sa-cache"))
+  withr::defer(options(old))
+  expect_message(r <- sa_rounds("demo-study"), "Could not download https://localhost:9/none/studies/demo-study/rounds.csv", fixed = TRUE)
+  expect_null(r)
+  expect_message(s <- sa_studies(), "Could not download")
+  expect_null(s)
+})
+
+test_that("downloads stay in the session's folder unless the user names one", {
+  old <- options(slotauditr.cache = NULL)
+  withr::defer(options(old))
+  expect_equal(slotauditr:::sa_cache_dir(), file.path(tempdir(), "slotauditr"))
+})
+
+test_that("the data sets hold what their help says", {
+  expect_s3_class(big_bass_bonanza, "sa_rounds")
+  expect_equal(nrow(big_bass_bonanza), 50000)
+  expect_equal(unique(big_bass_bonanza$mode), "standard")
+  expect_equal(sort(unique(big_bass_bonanza$session)), 1:53)
+  expect_equal(unique(big_bass_bonanza$debit_credits), 0.1)
+  expect_output(print(sa_return(big_bass_bonanza)), "91.05%", fixed = TRUE)
+  expect_output(print(sa_middle_stretch(big_bass_bonanza)), "the study page prints 74%", fixed = TRUE)
+  expect_s3_class(slot_studies, "sa_studies")
+  expect_equal(nrow(slot_studies), 59)
+  expect_length(unique(slot_studies$study), 22)
+  expect_equal(sum(slot_studies$paid_rounds), 1777000)
+  expect_equal(sum(!is.na(slot_studies$stated_rtp_percent)), 56)
+})
+
+test_that("only the 100-spin stretch is said to stand on the study page", {
+  local_fixture()
+  std <- sa_rounds("demo-study", mode = "standard")
+  expect_no_match(capture.output(print(sa_middle_stretch(std, size = 4))), "study page prints")
+})
+
 test_that("sa_stated_rtp reads percentByMode from the manifest", {
   local_fixture()
   expect_equal(sa_stated_rtp("demo-study"),

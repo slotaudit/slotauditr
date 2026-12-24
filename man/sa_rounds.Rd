@@ -15,29 +15,30 @@ sa_rounds(study, mode = NULL, refresh = FALSE)
 Dog House Megaways its two bonus buys at one price,
 \code{"bonus_buy_raining_wilds"} and \code{"bonus_buy_sticky_wilds"}).}
 
-\item{refresh}{Download again even if a cached copy exists.}
+\item{refresh}{Download again, even if this session already did.}
 }
 \value{
 A data frame of class \code{sa_rounds} with the columns
-\code{mode}, \code{session}, \code{round}, \code{debit_credits} (what the
-round cost), \code{return_credits} (what it paid back, free spins
-included) and \code{free_spin_steps}. Demo credits, not money. The study
-is kept in the attribute \code{"study"}.
+  \code{mode}, \code{session}, \code{round}, \code{debit_credits} (what the
+  round cost), \code{return_credits} (what it paid back, free spins
+  included) and \code{free_spin_steps}. Demo credits, not money. The study
+  is kept in the attribute \code{"study"}. If the file cannot be downloaded
+  or read, a message says why and the result is \code{NULL}.
 }
 \description{
 Reads \code{rounds.csv} of a study: one row per paid round, in the order
 played. The file is read from a local checkout of the data repository when
 the option \code{slotauditr.data} or the environment variable
-\code{SLOTAUDIT_DATA} names one, otherwise downloaded from GitHub once and
-cached in \code{tools::R_user_dir("slotauditr", "cache")}.
+\code{SLOTAUDIT_DATA} names one, otherwise downloaded from GitHub, once per
+R session (see \link{slotauditr-package} to keep downloads longer).
 }
 \details{
 Source: \code{https://slotaudit.com/studies/<study>}. Data CC BY
-4.0.
+  4.0. One study comes with the package: \code{\link{big_bass_bonanza}}.
 }
 \examples{
-\dontrun{
-r <- sa_rounds("big-bass-bonanza-50000-standard-spins", mode = "standard")
-r
+\donttest{
+r <- sa_rounds("wild-west-gold-50000-spins-1000-bonus-buys", mode = "bonus_buy")
+if (!is.null(r)) sa_return(r)
 }
 }

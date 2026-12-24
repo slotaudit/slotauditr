@@ -1,22 +1,28 @@
 Package: slotauditr
 Type: Package
 Title: Read and Replay the Open Slot Round Data of 'SlotAudit'
-Version: 0.1.1
-Authors@R: person("Matze", "Karajanov", email = "matze@slotaudit.com", role = c("aut", "cre"),
+Version: 0.2.0
+Authors@R: person("Matze", "Karajanov", email = "matze@slotaudit.com", role = c("aut", "cre", "cph"),
     comment = c(ORCID = "0009-0004-4790-4717"))
-Description: Loads the open round-by-round results of online slots counted by
-    'SlotAudit' in the studios' official demos (https://slotaudit.com/studies),
-    with the RTP each demo states. Computes the return of a count, the median
-    return of consecutive runs of 100 paid rounds (the "middle 100-spin
-    stretch" printed on the study pages) and simulates sessions by resampling
-    the counted rounds. Amounts are demo credits, not money. A count is one
-    sample, not proof of a game's true return.
+Description: Loads the open round-by-round results of online slot games counted
+    by 'SlotAudit' in the studios' official demos
+    (Karajanov (2026) <doi:10.5281/zenodo.25420147>,
+    <https://slotaudit.com/studies>), with the return to player (RTP) the
+    studio states. Computes the return of a count and the median return of
+    consecutive runs of 100 paid rounds, and simulates sessions by resampling
+    the counted rounds. One study of 50,000 counted spins and a table of all
+    studies come with the package and need no connection; they suit teaching
+    about averages that hang on a few large values. Amounts are demo credits,
+    not money. A count is one sample, not proof of a game's true return.
 License: MIT + file LICENSE
 URL: https://slotaudit.com/studies, https://github.com/slotaudit/slotauditr
 BugReports: https://github.com/slotaudit/slotauditr/issues
 Depends: R (>= 4.0.0)
-Imports: tools, utils
-Suggests: curl, jsonlite, testthat (>= 3.0.0), withr
+Imports: utils
+Suggests: curl, jsonlite, knitr, rmarkdown, testthat (>= 3.0.0), withr
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
-RoxygenNote: 7.3.2
+Language: en-US
+LazyData: true
+Config/roxygen2/version: 8.1.1

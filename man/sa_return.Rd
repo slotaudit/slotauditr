@@ -11,7 +11,7 @@ sa_return(rounds)
 }
 \value{
 A number of class \code{sa_figure} (use \code{as.numeric()} for the
-bare value); printing it names the study page.
+  bare value); printing it names the study page.
 }
 \description{
 \code{100 * sum(return_credits) / sum(debit_credits)}. Pass the rounds of
@@ -19,10 +19,11 @@ one mode to compare with the RTP the demo states for that mode.
 }
 \details{
 Source: \code{https://slotaudit.com/studies/<study>}. A count is
-one sample, not proof of a game's true return.
+  one sample, not proof of a game's true return.
 }
 \examples{
-d <- data.frame(mode = "standard", debit_credits = c(1, 1, 1, 1),
-                return_credits = c(0, 0, 0, 2))
-as.numeric(sa_return(d))
+sa_return(big_bass_bonanza)
+
+# The bare number, for one session.
+as.numeric(sa_return(subset(big_bass_bonanza, session == 1)))
 }

@@ -14,33 +14,35 @@ that is). \code{"https://slotaudit.com/data/v1/studies.json"} reads the
 list slotaudit.com itself serves; a \code{.json} source needs the
 \pkg{jsonlite} package.}
 
-\item{refresh}{Download again even if a cached copy exists.}
+\item{refresh}{Download again, even if this session already did.}
 }
 \value{
 A data frame of class \code{sa_studies} with the columns of
-\code{summary.csv}: \code{study}, \code{game}, \code{studio},
-\code{published}, \code{mode}, \code{paid_rounds}, \code{sessions},
-\code{cost_per_round_credits}, \code{stated_rtp_percent},
-\code{stated_rtp_source} (\code{game}: the demo states it; \code{studio}:
-the studio's own game page, where the demo states none for the mode; both \code{NA}
-where no figure is stated for the mode, as for the two bonus buys of The
-Dog House Megaways),
-\code{observed_return_percent}, \code{observed_return_ci95_low},
-\code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
-\code{study_page}. The list slotaudit.com serves has no sessions and no
-cost per round (both \code{NA}), gives the stated RTP only where the demo
-states it, and has the middle stretch in whole percent, as the study page
-prints it.
+  \code{summary.csv}: \code{study}, \code{game}, \code{studio},
+  \code{published}, \code{mode}, \code{paid_rounds}, \code{sessions},
+  \code{cost_per_round_credits}, \code{stated_rtp_percent},
+  \code{stated_rtp_source} (\code{game}: the demo states it; \code{studio}:
+  the studio's own game page, where the demo states none for the mode; both \code{NA}
+  where no figure is stated for the mode, as for the two bonus buys of The
+  Dog House Megaways),
+  \code{observed_return_percent}, \code{observed_return_ci95_low},
+  \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
+  \code{study_page}. The list slotaudit.com serves has no sessions and no
+  cost per round (both \code{NA}), gives the stated RTP only where the demo
+  states it, and has the middle stretch in whole percent, as the study page
+  prints it. If the list cannot be downloaded or read, a message says why
+  and the result is \code{NULL}.
 }
 \description{
 Reads the list of studies, one row per study and mode, with the RTP the
 demo states, what the sample paid back and the middle 100-spin stretch.
 }
 \details{
-Source: \url{https://slotaudit.com/studies}. Data CC BY 4.0.
+Source: \url{https://slotaudit.com/studies}. Data CC BY 4.0. The
+  list of release 1.6.0 comes with the package: \code{\link{slot_studies}}.
 }
 \examples{
-\dontrun{
-sa_studies()
+\donttest{
+studies <- sa_studies()
 }
 }
