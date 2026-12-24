@@ -18,7 +18,7 @@ A data frame of class \code{sa_rounds} with 50,000 rows, one per
 }
 }
 \source{
-Karajanov M (2026). SlotAudit data, version 1.6.0. Zenodo.
+Karajanov M (2026). SlotAudit data, version 1.7.0. Zenodo.
   \doi{10.5281/zenodo.25420147}
 }
 \usage{

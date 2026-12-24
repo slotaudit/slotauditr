@@ -1,6 +1,6 @@
 # slotauditr 0.2.0
 
-* Two data sets come with the package and need no connection: `big_bass_bonanza`, one study of 50,000 counted spins, and `slot_studies`, the 22 studies of release 1.6.0 of the data.
+* Two data sets come with the package and need no connection: `big_bass_bonanza`, one study of 50,000 counted spins, and `slot_studies`, the 23 studies of release 1.7.0 of the data.
 * New article, `vignette("fifty-thousand-spins")`: what those spins paid, and how much of it hangs on a few of them.
 * When a file on the web is missing or has changed, `sa_studies()`, `sa_rounds()` and `sa_stated_rtp()` say so and return `NULL`; they used to stop with an error.
 * Downloads are kept for the R session only, so a new session reads the list of studies as it is that day. Set the option `slotauditr.cache` to a folder of your own to keep them longer. (Version 0.1 kept them in `tools::R_user_dir("slotauditr", "cache")`; you can delete that folder.)

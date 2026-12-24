@@ -105,10 +105,10 @@ test_that("the data sets hold what their help says", {
   expect_output(print(sa_return(big_bass_bonanza)), "91.05%", fixed = TRUE)
   expect_output(print(sa_middle_stretch(big_bass_bonanza)), "the study page prints 74%", fixed = TRUE)
   expect_s3_class(slot_studies, "sa_studies")
-  expect_equal(nrow(slot_studies), 59)
-  expect_length(unique(slot_studies$study), 22)
-  expect_equal(sum(slot_studies$paid_rounds), 1777000)
-  expect_equal(sum(!is.na(slot_studies$stated_rtp_percent)), 56)
+  expect_equal(nrow(slot_studies), 62)
+  expect_length(unique(slot_studies$study), 23)
+  expect_equal(sum(slot_studies$paid_rounds), 1878000)
+  expect_equal(sum(!is.na(slot_studies$stated_rtp_percent)), 57)
 })
 
 test_that("only the 100-spin stretch is said to stand on the study page", {

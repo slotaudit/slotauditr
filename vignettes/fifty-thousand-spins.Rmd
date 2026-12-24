@@ -98,7 +98,7 @@ The middle run of 100 spins paid back `r round(median(stretches))`% of its cost,
 
 ## Does a 95% range hold what it promises?
 
-The other data set, `slot_studies`, has one row for each of the 59 ways of playing in my first 22 studies. For 56 of them the game or its studio states the return, so there is a figure to hold my count against.
+The other data set, `slot_studies`, has one row for each of the 62 ways of playing in my first 23 studies. For 57 of them the game or its studio states the return, so there is a figure to hold my count against.
 
 ```{r}
 inside <- with(slot_studies, stated_rtp_percent >= observed_return_ci95_low &
@@ -106,7 +106,7 @@ inside <- with(slot_studies, stated_rtp_percent >= observed_return_ci95_low &
 table(inside)
 ```
 
-A range that holds the truth 95 times in 100 would miss about 3 of 56. Mine miss 11. They come from drawing whole sessions again at random, and no draw can hold a large win that never landed, so on data like this they tend to sit too low. If you teach intervals: build a better one, and mark it against the stated figures.
+A range that holds the truth 95 times in 100 would miss about 3 of 57. Mine miss 11. They come from drawing whole sessions again at random, and no draw can hold a large win that never landed, so on data like this they tend to sit too low. If you teach intervals: build a better one, and mark it against the stated figures.
 
 ## What the spins cannot tell
 

@@ -20,7 +20,7 @@
 #'
 #' Two data sets need no connection: \code{\link{big_bass_bonanza}} (one study,
 #' 50,000 counted spins) and \code{\link{slot_studies}} (all studies of release
-#' 1.6.0, one row per way of playing).
+#' 1.7.0, one row per way of playing).
 #'
 #' @keywords internal
 "_PACKAGE"

@@ -169,7 +169,7 @@ test_that("a simulated 100-spin session median sits below its mean", {
   expect_lt(slotauditr:::sa_quantile(v, 0.5), mean(v))
 })
 
-test_that("the two data sets are the files of release 1.6.0", {
+test_that("the two data sets are the files of release 1.7.0", {
   local <- local_real_data()
   expect_equal(big_bass_bonanza, sa_rounds("big-bass-bonanza-50000-standard-spins"))
   # The repository may be studies ahead of the release; a published study does not change.

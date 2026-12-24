@@ -3,15 +3,15 @@
 \docType{data}
 \name{slot_studies}
 \alias{slot_studies}
-\title{The 22 studies of release 1.6.0}
+\title{The 23 studies of release 1.7.0}
 \format{
-A data frame of class \code{sa_studies} with 59 rows, one per study
+A data frame of class \code{sa_studies} with 62 rows, one per study
   and way of playing, and the 15 columns described at
   \code{\link{sa_studies}()}. Dashes in the names of the games are written
   as hyphens.
 }
 \source{
-Karajanov M (2026). SlotAudit data, version 1.6.0. Zenodo.
+Karajanov M (2026). SlotAudit data, version 1.7.0. Zenodo.
   \doi{10.5281/zenodo.25420147}
 }
 \usage{
@@ -19,14 +19,14 @@ slot_studies
 }
 \description{
 What the studio states and what the counted rounds paid back, for each of
-the 59 ways of playing in the 22 studies that SlotAudit had published on 24
-December 2026: 1,777,000 counted rounds of slots by Pragmatic Play.
+the 62 ways of playing in the 23 studies that SlotAudit had published on 24
+December 2026: 1,878,000 counted rounds of slots by Pragmatic Play.
 \code{\link{sa_studies}()} reads the list as it is today.
 }
 \details{
 The 95 percent ranges (\code{observed_return_ci95_low} and
   \code{observed_return_ci95_high}) come from drawing whole sessions again
-  at random. The studio states an RTP for 56 of the 59 ways. Demo credits,
+  at random. The studio states an RTP for 57 of the 62 ways. Demo credits,
   not money. Data CC BY 4.0: credit SlotAudit and link the study page in
   the column \code{study_page}.
 }

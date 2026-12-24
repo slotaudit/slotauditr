@@ -28,7 +28,7 @@
 #'   and the result is \code{NULL}.
 #'
 #' @details Source: \url{https://slotaudit.com/studies}. Data CC BY 4.0. The
-#'   list of release 1.6.0 comes with the package: \code{\link{slot_studies}}.
+#'   list of release 1.7.0 comes with the package: \code{\link{slot_studies}}.
 #' @examples
 #' \donttest{
 #' studies <- sa_studies()
