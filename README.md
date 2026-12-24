@@ -71,6 +71,8 @@ Python counterpart: [`python/`](https://github.com/slotaudit/slotaudit-data/tree
 
 All of them come from https://slotaudit.com, organisation https://github.com/slotaudit. The counted rounds are also on Hugging Face, as one Parquet file: https://huggingface.co/datasets/slotaudit/counted-slot-rounds.
 
+SlotAudit counts slot rounds in the studios' free demos and publishes every counted round as open data. Run by Matze Karajanov. No casino or studio pays for a number.
+
 ## Licence
 
 Code: MIT. Data: CC BY 4.0, credit SlotAudit and link the study page. Method: https://slotaudit.com/methodology
