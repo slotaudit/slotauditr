@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this package, please cite it and the SlotAudit study page whose data you use."
 type: software
 title: "slotauditr: Read and Replay the Open Slot Round Data of SlotAudit"
-version: "0.1.0"
-date-released: 2026-12-19
+version: "0.1.1"
+date-released: 2026-12-24
 doi: 10.5281/zenodo.25420246
 authors:
   - family-names: Karajanov

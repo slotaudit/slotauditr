@@ -1,7 +1,7 @@
 Package: slotauditr
 Type: Package
 Title: Read and Replay the Open Slot Round Data of 'SlotAudit'
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: person("Matze", "Karajanov", email = "matze@slotaudit.com", role = c("aut", "cre"),
     comment = c(ORCID = "0009-0004-4790-4717"))
 Description: Loads the open round-by-round results of online slots counted by
