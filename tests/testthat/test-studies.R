@@ -8,48 +8,40 @@
 # for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on
 # 2026-12-21, and for the nine studies of 2026-12-23 on that day (same table as
 # the Python tests).
-PAGE_MIDDLE_100 <- data.frame(
-  study = c("big-bass-bonanza-50000-standard-spins",
-            "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
-            "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
-            "big-bass-splash-50000-spins-1000-bonus-buys",
-            "big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys",
-            "big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys",
-            "bigger-bass-bonanza-100000-standard-spins",
-            "bigger-bass-splash-standard-v-ante-v-two-bonus-buys",
-            "bigger-bass-splash-standard-v-ante-v-two-bonus-buys",
-            "gates-of-olympus-1000-standard-v-ante",
-            "gates-of-olympus-1000-standard-v-ante",
-            "gates-of-olympus-standard-v-ante-v-bonus-buy",
-            "gates-of-olympus-standard-v-ante-v-bonus-buy",
-            "gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
-            "gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
-            "starlight-princess-1000-standard-v-ante-v-bonus-buy",
-            "starlight-princess-1000-standard-v-ante-v-bonus-buy",
-            "starlight-princess-standard-v-ante-v-bonus-buy",
-            "starlight-princess-standard-v-ante-v-bonus-buy",
-            "sugar-rush-1000-spins-v-two-bonus-buys",
-            "sugar-rush-50000-spins-1000-bonus-buys",
-            "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
-            "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
-            "sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys",
-            "sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys",
-            "the-dog-house-100000-standard-spins",
-            "the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys",
-            "the-dog-house-megaways-50000-spins-2000-bonus-buys",
-            "wild-west-gold-50000-spins-1000-bonus-buys",
-            "wolf-gold-100000-standard-spins",
-            "wolf-gold-4-pack-50000-spins-1000-bonus-buys",
-            "zeus-vs-hades-50000-hades-spins-v-two-bonus-buys"),
-  mode = c("standard", "standard", "ante", "standard", "standard", "ante", "standard",
-           "standard", "ante", "standard", "ante", "standard", "ante", "standard",
-           "ante", "standard", "ante", "standard", "ante", "standard", "standard",
-           "standard", "ante", "standard", "ante", "standard", "standard", "standard",
-           "standard", "standard", "standard", "standard"),
-  page = c(74, 64, 70, 58, 60, 64, 61, 58, 64, 62, 61, 62, 58, 55, 51, 63, 58, 64, 58,
-           65, 66, 79, 69, 70, 80, 55, 55, 64, 54, 86, 78, 37),
-  stringsAsFactors = FALSE
-)
+PAGE_MIDDLE_100 <- read.csv(stringsAsFactors = FALSE, text = "study,mode,page
+big-bass-bonanza-50000-standard-spins,standard,74
+big-bass-splash-1000-standard-v-ante-v-two-bonus-buys,standard,64
+big-bass-splash-1000-standard-v-ante-v-two-bonus-buys,ante,70
+big-bass-splash-50000-spins-1000-bonus-buys,standard,58
+big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys,standard,60
+big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys,ante,64
+bigger-bass-bonanza-100000-standard-spins,standard,61
+bigger-bass-splash-standard-v-ante-v-two-bonus-buys,standard,58
+bigger-bass-splash-standard-v-ante-v-two-bonus-buys,ante,64
+gates-of-olympus-1000-standard-v-ante,standard,62
+gates-of-olympus-1000-standard-v-ante,ante,61
+gates-of-olympus-standard-v-ante-v-bonus-buy,standard,62
+gates-of-olympus-standard-v-ante-v-bonus-buy,ante,58
+gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys,standard,55
+gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys,ante,51
+starlight-princess-1000-standard-v-ante-v-bonus-buy,standard,63
+starlight-princess-1000-standard-v-ante-v-bonus-buy,ante,58
+starlight-princess-standard-v-ante-v-bonus-buy,standard,64
+starlight-princess-standard-v-ante-v-bonus-buy,ante,58
+sugar-rush-1000-spins-v-two-bonus-buys,standard,65
+sugar-rush-50000-spins-1000-bonus-buys,standard,66
+sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys,standard,79
+sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys,ante,69
+sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys,standard,70
+sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys,ante,80
+the-dog-house-100000-standard-spins,standard,55
+the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys,standard,55
+the-dog-house-megaways-50000-spins-2000-bonus-buys,standard,64
+wild-west-gold-50000-spins-1000-bonus-buys,standard,54
+wolf-gold-100000-standard-spins,standard,86
+wolf-gold-4-pack-50000-spins-1000-bonus-buys,standard,78
+zeus-vs-hades-50000-hades-spins-v-two-bonus-buys,standard,37
+")
 
 local_real_data <- function(env = parent.frame()) {
   local <- Sys.getenv("SLOTAUDIT_DATA", "")
