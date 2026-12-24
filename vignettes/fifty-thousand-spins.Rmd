@@ -98,7 +98,7 @@ The middle run of 100 spins paid back `r round(median(stretches))`% of its cost,
 
 ## Does a 95% range hold what it promises?
 
-The other data set, `slot_studies`, has one row for each of the 59 ways of playing in my first 22 studies. For 56 of them the studio states the return, so somebody else has written down the right answer.
+The other data set, `slot_studies`, has one row for each of the 59 ways of playing in my first 22 studies. For 56 of them the game or its studio states the return, so there is a figure to hold my count against.
 
 ```{r}
 inside <- with(slot_studies, stated_rtp_percent >= observed_return_ci95_low &

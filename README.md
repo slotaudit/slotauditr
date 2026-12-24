@@ -69,7 +69,7 @@ Python counterpart: [`python/`](https://github.com/slotaudit/slotaudit-data/tree
 - [slotaudit-mcp](https://github.com/slotaudit/slotaudit-mcp): a read-only MCP server over the same data
 - [open-rtp-spec](https://github.com/slotaudit/open-rtp-spec): a draft format in which a casino could publish the RTP version it runs
 
-All of them come from https://slotaudit.com, organisation https://github.com/slotaudit. The counted rounds and summary.csv are also on Kaggle: https://www.kaggle.com/datasets/matzekarajanov/slotaudit-counted-slot-rounds.
+All of them come from https://slotaudit.com, organisation https://github.com/slotaudit. The counted rounds are also on Hugging Face, as one Parquet file: https://huggingface.co/datasets/slotaudit/counted-slot-rounds.
 
 ## Licence
 

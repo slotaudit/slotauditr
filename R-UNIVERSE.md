@@ -49,4 +49,4 @@ Until then the README installs with `remotes::install_github("slotaudit/slotaudi
 
 ## Notes
 
-- `roxygen2` was not available when the package was written: the `.Rd` files and `NAMESPACE` were written by hand to match the roxygen comments. Running `devtools::document()` once and reading the diff is worthwhile.
+- The help pages and `NAMESPACE` are generated from the roxygen comments (roxygen2 8.1.1). After a change in `R/`, run `devtools::document()` and commit the result.

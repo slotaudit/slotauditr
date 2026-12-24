@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this package, please cite it and the SlotAudit study page whose data you use."
 type: software
 title: "slotauditr: Read and Replay the Open Slot Round Data of SlotAudit"
-version: "0.1.1"
+version: "0.2.0"
 date-released: 2026-12-24
 doi: 10.5281/zenodo.25420246
 authors:
@@ -14,7 +14,7 @@ authors:
 license: MIT
 url: "https://slotaudit.com/studies"
 repository-code: "https://github.com/slotaudit/slotauditr"
-abstract: "An R package (base R, no dependencies) that loads the open round-by-round results of SlotAudit's slot studies, computes the return of a count and the middle 100-spin stretch with the study pages' rule, and simulates sessions by resampling the counted rounds. Data: https://github.com/slotaudit/slotaudit-data (CC BY 4.0)."
+abstract: "An R package (base R, no dependencies) that loads the open round-by-round results of SlotAudit's slot studies, computes the return of a count and the middle 100-spin stretch with the study pages' rule, and simulates sessions by resampling the counted rounds. One study of 50,000 counted spins and a table of all studies come with it and need no connection. Data: https://github.com/slotaudit/slotaudit-data (CC BY 4.0)."
 keywords:
   - "R"
   - "return to player"
