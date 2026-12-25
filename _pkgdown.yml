@@ -28,12 +28,15 @@ template:
 
 navbar:
   structure:
-    left: [intro, reference, news, slotaudit]
+    left: [intro, rng, reference, news, slotaudit]
     right: [search, github]
   components:
     intro:
       text: Fifty thousand spins
       href: articles/fifty-thousand-spins.html
+    rng:
+      text: Does a slot remember?
+      href: articles/does-a-slot-remember.html
     slotaudit:
       text: slotaudit.com
       href: https://slotaudit.com
