@@ -80,7 +80,7 @@ par(mar = c(4.2, 13, 0.5, 1), mgp = c(2.7, 0.7, 0))
 own <- after_paying[order(after_paying$difference), ]
 y <- seq_len(nrow(own))
 plot(own$difference, y, xlim = range(own$difference - 1.96 * own$error, own$difference + 1.96 * own$error), type = "n", yaxt = "n",
-     ylab = "", xlab = "paid spins in 100: after a spin that paid minus after an empty one", bty = "n")
+     ylab = "", xlab = "difference in paid spins, out of 100", bty = "n")
 abline(v = 0, col = "#10131F")
 segments(own$difference - 1.96 * own$error, y, own$difference + 1.96 * own$error, y, col = "#A9B4F5", lwd = 3)
 points(own$difference, y, pch = 19, col = "#2747F5")
