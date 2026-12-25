@@ -10,7 +10,6 @@ Not on CRAN yet; install it from GitHub:
 
 ```r
 remotes::install_github("slotaudit/slotauditr")
-# later, from R-universe: see R-UNIVERSE.md
 ```
 
 ## Without a connection
