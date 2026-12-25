@@ -1,5 +1,5 @@
 ^LICENSE\.md$
-^R-UNIVERSE\.md$
+^notes$
 ^packages\.json$
 ^\.github$
 ^CITATION\.cff$
@@ -7,3 +7,7 @@
 ^cran-comments\.md$
 ^data-raw$
 ^\.gitattributes$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$

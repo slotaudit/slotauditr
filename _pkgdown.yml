@@ -1,0 +1,63 @@
+url: https://slotaudit.github.io/slotauditr/
+lang: en
+
+home:
+  title: "slotauditr: every counted slot round of SlotAudit, in R"
+  description: >
+    An R package that loads the open round-by-round data of SlotAudit: slot rounds counted in the studios' free demos,
+    with what each spin cost and paid. 50,000 spins of one slot come with the package.
+  links:
+    - text: SlotAudit, where the rounds are counted
+      href: https://slotaudit.com
+    - text: All studies, one page per slot
+      href: https://slotaudit.com/studies
+    - text: The open data
+      href: https://slotaudit.com/data
+    - text: How the rounds are counted
+      href: https://slotaudit.com/methodology
+
+template:
+  bootstrap: 5
+  bslib:
+    fg: "#10131F"
+    bg: "#FFFFFF"
+    primary: "#2747F5"
+    border-radius: 0
+    base_font: {google: "Source Serif 4"}
+    heading_font: {google: "Archivo"}
+
+navbar:
+  structure:
+    left: [intro, rng, reference, news, slotaudit]
+    right: [search, github]
+  components:
+    intro:
+      text: Fifty thousand spins
+      href: articles/fifty-thousand-spins.html
+    rng:
+      text: Does a slot remember?
+      href: articles/does-a-slot-remember.html
+    slotaudit:
+      text: slotaudit.com
+      href: https://slotaudit.com
+
+reference:
+  - title: Data in the package
+    desc: These two need no connection.
+    contents: [big_bass_bonanza, slot_studies]
+  - title: Load a study
+    desc: These read the files of the open data when you call them.
+    contents: [sa_studies, sa_rounds, sa_stated_rtp]
+  - title: What the rounds paid back
+    contents: [sa_return, sa_stretches, sa_middle_stretch]
+  - title: Play them again
+    contents: [sa_simulate_sessions]
+  - title: The package
+    contents: [slotauditr-package]
+
+footer:
+  structure:
+    left: [who]
+    right: [built_with]
+  components:
+    who: "[SlotAudit](https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data. Run by Matze Karajanov. No casino or studio pays for a number."
