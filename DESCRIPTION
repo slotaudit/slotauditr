@@ -15,7 +15,8 @@ Description: Loads the open round-by-round results of online slot games counted
     about averages that hang on a few large values. Amounts are demo credits,
     not money. A count is one sample, not proof of a game's true return.
 License: MIT + file LICENSE
-URL: https://slotaudit.com/studies, https://github.com/slotaudit/slotauditr
+URL: https://slotaudit.github.io/slotauditr/, https://slotaudit.com/studies,
+    https://github.com/slotaudit/slotauditr
 BugReports: https://github.com/slotaudit/slotauditr/issues
 Depends: R (>= 4.0.0)
 Imports: utils
