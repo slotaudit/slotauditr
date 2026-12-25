@@ -43,6 +43,8 @@ wolf-gold-4-pack-50000-spins-1000-bonus-buys,standard,78
 zeus-vs-hades-50000-hades-spins-v-two-bonus-buys,standard,37
 sweet-bonanza-standard-v-ante-v-bonus-buy,standard,78
 sweet-bonanza-standard-v-ante-v-bonus-buy,ante,65
+sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys,standard,60
+sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys,ante,60
 ")
 
 local_real_data <- function(env = parent.frame()) {
