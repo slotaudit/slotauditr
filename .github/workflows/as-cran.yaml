@@ -45,11 +45,15 @@ jobs:
         run: R CMD build .
 
       - name: Check
+        env:
+          NOT_CRAN: false # setup-r sets it to true for every step after it
         run: R CMD check --as-cran slotauditr_*.tar.gz
 
       - name: What the check says
         if: always()
-        run: cat slotauditr.Rcheck/00check.log
+        run: |
+          cat slotauditr.Rcheck/00check.log
+          cat slotauditr.Rcheck/tests/*.Rout.fail || true
 
       - uses: actions/upload-artifact@v7
         if: always()
