@@ -7,3 +7,6 @@
 ^cran-comments\.md$
 ^data-raw$
 ^\.gitattributes$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
