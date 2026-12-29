@@ -46,6 +46,9 @@ sweet-bonanza-standard-v-ante-v-bonus-buy,ante,65
 sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys,standard,60
 sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys,ante,60
 john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys,standard,65
+gravity-bonanza-50000-spins-1000-bonus-buys,standard,54
+sweet-bonanza-xmas-50000-spins-1000-bonus-buys,standard,80
+buffalo-king-megaways-50000-spins-1000-bonus-buys,standard,72
 ")
 
 local_real_data <- function(env = parent.frame()) {
