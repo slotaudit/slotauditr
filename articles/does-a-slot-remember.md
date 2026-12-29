@@ -42,9 +42,9 @@ spins$dead_before <- before(dead)                            # dead spins in a r
 
 c(spins = nrow(spins), slots = length(unique(spins$slot)), sessions = length(unique(sitting)))
 #>    spins    slots sessions 
-#>  1400000       25     1478
+#>  1550000       28     1629
 round(100 * mean(spins$paid), 1)                             # of every 100 spins, how many paid something
-#> [1] 26.6
+#> [1] 27.4
 ```
 
 ## After a spin that paid something, and after an empty one
@@ -84,13 +84,13 @@ answers <- rbind("a spin that paid" = together(after_paying),
                  "10 dead spins or more" = together(ask(spins$dead_before >= 10, first_place = 10)))
 print(answers, digits = 4)
 #>                               after share_after share_others difference    from
-#> a spin that paid             372084       29.17        29.17   0.001007 -0.1702
-#> a spin that paid 20x or more  10119       24.87        24.82   0.056480 -0.7652
-#> 10 dead spins or more        125003       17.34        17.28   0.055936 -0.1739
+#> a spin that paid             424859       29.96        29.95    0.01555 -0.1469
+#> a spin that paid 20x or more  10824       25.25        25.35   -0.10073 -0.8999
+#> 10 dead spins or more        128471       17.65        17.63    0.01572 -0.2119
 #>                                  to
-#> a spin that paid             0.1722
-#> a spin that paid 20x or more 0.8781
-#> 10 dead spins or more        0.2858
+#> a spin that paid             0.1780
+#> a spin that paid 20x or more 0.6984
+#> 10 dead spins or more        0.2433
 ```
 
 `after` is the number of spins that came after it; the two shares are
@@ -141,8 +141,8 @@ ends <- !spins$paid & c(spins$paid[-1] | spins$place[-1] == 0, TRUE)      # the 
 sapply(c("10" = 10, "20" = 20, "30" = 30), function(k)
   c(counted = sum(dead[ends] >= k), `a draw without memory` = round(sum(ifelse(n >= k, q^k * (1 + (n - k) * (1 - q)), 0)))))
 #>                          10   20  30
-#> counted               21007 3387 745
-#> a draw without memory 20901 3387 740
+#> counted               21944 3422 750
+#> a draw without memory 21833 3426 742
 max(dead)                                                    # the longest streak
 #> [1] 83
 spins$slot[which.max(dead)]
@@ -165,8 +165,8 @@ hunch <- spins$last > 0 & spins$last < 1
 # hunch <- spins$place %% 100 == 99        # every hundredth spin of a session
 
 print(together(ask(hunch)), digits = 4)
-#>    after share_after share_others difference    from      to
-#> 1 202790       30.94        31.07     -0.126 -0.3447 0.09273
+#>    after share_after share_others difference    from     to
+#> 1 230139       31.64        31.73    -0.0851 -0.2919 0.1217
 ```
 
 One warning: of every twenty hunches you try, about one falls outside
