@@ -8,7 +8,8 @@ sa_stated_rtp(study, refresh = FALSE)
 }
 \arguments{
 \item{study}{The study folder name, as in the \code{study} column of
-\code{\link{sa_studies}()}.}
+\code{\link{sa_studies}()}. A slot that was counted twice has its second
+count under \code{"<study>/repeat"}.}
 
 \item{refresh}{Download again, even if this session already did.}
 }

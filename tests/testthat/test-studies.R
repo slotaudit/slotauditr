@@ -49,6 +49,11 @@ john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys,standard,65
 gravity-bonanza-50000-spins-1000-bonus-buys,standard,54
 sweet-bonanza-xmas-50000-spins-1000-bonus-buys,standard,80
 buffalo-king-megaways-50000-spins-1000-bonus-buys,standard,72
+madame-destiny-megaways-50000-spins-1000-bonus-buys,standard,79
+fruit-party-50000-spins-1000-bonus-buys,standard,60
+big-bass-bonanza-1000-50000-spins-counted-twice,standard,68
+big-bass-bonanza-1000-50000-spins-counted-twice/repeat,standard,55
+curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys,standard,70
 ")
 
 local_real_data <- function(env = parent.frame()) {

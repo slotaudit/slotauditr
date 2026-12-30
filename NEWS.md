@@ -1,3 +1,7 @@
+# slotauditr 0.2.1
+
+* A slot that was counted twice has its second count under `<study>/repeat`: `sa_studies()` lists it in rows of its own, and `sa_rounds()` and `sa_stated_rtp()` read it. The two counts are never added up or averaged.
+
 # slotauditr 0.2.0
 
 * Two data sets come with the package and need no connection: `big_bass_bonanza`, one study of 50,000 counted spins, and `slot_studies`, the 23 studies of release 1.7.0 of the data.

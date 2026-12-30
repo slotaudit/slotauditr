@@ -27,7 +27,9 @@ A data frame of class \code{sa_studies} with the columns of
   Dog House Megaways),
   \code{observed_return_percent}, \code{observed_return_ci95_low},
   \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
-  \code{study_page}. The list slotaudit.com serves has no sessions and no
+  \code{study_page}. A slot that was counted twice has its second count in
+  rows of its own, with \code{study} ending in \code{/repeat}; the two are
+  never added up or averaged. The list slotaudit.com serves has no sessions and no
   cost per round (both \code{NA}), gives the stated RTP only where the demo
   states it, and has the middle stretch in whole percent, as the study page
   prints it. If the list cannot be downloaded or read, a message says why

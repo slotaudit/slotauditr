@@ -21,7 +21,9 @@
 #'   Dog House Megaways),
 #'   \code{observed_return_percent}, \code{observed_return_ci95_low},
 #'   \code{observed_return_ci95_high}, \code{middle_100_spin_return_percent},
-#'   \code{study_page}. The list slotaudit.com serves has no sessions and no
+#'   \code{study_page}. A slot that was counted twice has its second count in
+#'   rows of its own, with \code{study} ending in \code{/repeat}; the two are
+#'   never added up or averaged. The list slotaudit.com serves has no sessions and no
 #'   cost per round (both \code{NA}), gives the stated RTP only where the demo
 #'   states it, and has the middle stretch in whole percent, as the study page
 #'   prints it. If the list cannot be downloaded or read, a message says why
@@ -64,6 +66,12 @@ sa_studies <- function(source = NULL, refresh = FALSE) {
 # The list slotaudit.com serves (/data/v1/studies.json) as rows of summary.csv, one per study and mode.
 sa_site_studies <- function(studies) {
   num <- function(x) if (is.null(x)) NA_real_ else as.numeric(x)
+  # A second count stands inside its study there, and in rows of its own in summary.csv.
+  studies <- unlist(lapply(studies, function(s) c(list(s), lapply(s$repeats, function(again) {
+    s$id <- paste0(s$id, "/repeat")
+    s$modes <- again$modes
+    s
+  }))), recursive = FALSE)
   rows <- lapply(studies, function(s) lapply(names(s$modes), function(mode) {
     m <- s$modes[[mode]]
     ci <- unlist(m$return_percent_interval_95)

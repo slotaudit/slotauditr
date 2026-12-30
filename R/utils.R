@@ -5,7 +5,8 @@ sa_page <- function(study = NULL) {
   if (is.null(study) || length(study) != 1L || is.na(study)) {
     return(paste0(sa_site, "/studies"))
   }
-  paste0(sa_site, "/studies/", study)
+  # A second count of a slot, "<study>/repeat", stands on the page of its study.
+  paste0(sa_site, "/studies/", sub("/repeat$", "", study))
 }
 
 sa_source_line <- function(study = NULL) {
@@ -14,7 +15,7 @@ sa_source_line <- function(study = NULL) {
 
 sa_check_study <- function(study) {
   if (!is.character(study) || length(study) != 1L || is.na(study) ||
-      !grepl("^[A-Za-z0-9._-]+$", study)) {
+      !grepl("^[A-Za-z0-9._-]+(/repeat)?$", study)) {
     stop("`study` must be one study folder name such as ",
          "\"big-bass-bonanza-50000-standard-spins\"; see sa_studies(). ",
          sa_source_line(), call. = FALSE)

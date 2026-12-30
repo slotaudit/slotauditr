@@ -14,7 +14,8 @@ new_sa_rounds <- function(df, study) {
 #' R session (see \link{slotauditr-package} to keep downloads longer).
 #'
 #' @param study The study folder name, as in the \code{study} column of
-#'   \code{\link{sa_studies}()}.
+#'   \code{\link{sa_studies}()}. A slot that was counted twice has its second
+#'   count under \code{"<study>/repeat"}.
 #' @param mode Optional: only the rounds of this mode (\code{"standard"},
 #'   \code{"ante"}, \code{"bonus_buy"}, \code{"super_bonus_buy"}, and on The
 #'   Dog House Megaways its two bonus buys at one price,

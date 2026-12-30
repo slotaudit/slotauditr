@@ -30,6 +30,18 @@ test_that("sa_studies reads the list slotaudit.com serves as the same columns", 
   expect_output(print(site), "1 studies, 2 study-mode rows", fixed = TRUE)
 })
 
+test_that("a second count of a slot has rows of its own and the page of its study", {
+  mode <- function(back) list(standard = list(counted_rounds = 50000, observed_return_percent = back))
+  study <- list(id = "twice", slot = "Twice", studio = "Studio", published = "2026-12-30", page = "https://slotaudit.com/studies/twice",
+                modes = mode(122), repeats = list(list(modes = mode(92))))
+  rows <- slotauditr:::sa_site_studies(list(study))
+  expect_equal(rows$study, c("twice", "twice/repeat"))
+  expect_equal(rows$observed_return_percent, c(122, 92))
+  expect_equal(rows$study_page, rep("https://slotaudit.com/studies/twice", 2))
+  expect_equal(slotauditr:::sa_page("twice/repeat"), "https://slotaudit.com/studies/twice")
+  expect_error(sa_rounds("twice/again"), "study folder name")
+})
+
 test_that("sa_studies refuses a json list when jsonlite is missing", {
   skip_if(requireNamespace("jsonlite", quietly = TRUE))
   tmp <- tempfile(fileext = ".json")
