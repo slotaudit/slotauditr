@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">slotauditr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,9 +105,9 @@ your own to keep the files longer.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>spins <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">spins</span><span class="op">)</span>, slots <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">spins</span><span class="op">$</span><span class="va">slot</span><span class="op">)</span><span class="op">)</span>, sessions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sitting</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    spins    slots sessions </span></span>
-<span><span class="co">#&gt;  1550000       28     1629</span></span>
+<span><span class="co">#&gt;  1800000       32     1830</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">spins</span><span class="op">$</span><span class="va">paid</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>                             <span class="co"># of every 100 spins, how many paid something</span></span>
-<span><span class="co">#&gt; [1] 27.4</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 27</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="after-a-spin-that-paid-something-and-after-an-empty-one">After a spin that paid something, and after an empty one<a class="anchor" aria-label="anchor" href="#after-a-spin-that-paid-something-and-after-an-empty-one"></a>
@@ -144,13 +144,13 @@ difference, luck is enough to explain what is left.</p>
 <span>                 <span class="st">"10 dead spins or more"</span> <span class="op">=</span> <span class="fu">together</span><span class="op">(</span><span class="fu">ask</span><span class="op">(</span><span class="va">spins</span><span class="op">$</span><span class="va">dead_before</span> <span class="op">&gt;=</span> <span class="fl">10</span>, first_place <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">answers</span>, digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                               after share_after share_others difference    from</span></span>
-<span><span class="co">#&gt; a spin that paid             424859       29.96        29.95    0.01555 -0.1469</span></span>
-<span><span class="co">#&gt; a spin that paid 20x or more  10824       25.25        25.35   -0.10073 -0.8999</span></span>
-<span><span class="co">#&gt; 10 dead spins or more        128471       17.65        17.63    0.01572 -0.2119</span></span>
+<span><span class="co">#&gt; a spin that paid             485819       29.59        29.57   0.020497 -0.1304</span></span>
+<span><span class="co">#&gt; a spin that paid 20x or more  12838       25.05        24.86   0.184258 -0.5477</span></span>
+<span><span class="co">#&gt; 10 dead spins or more        155551       17.42        17.42  -0.001718 -0.2079</span></span>
 <span><span class="co">#&gt;                                  to</span></span>
-<span><span class="co">#&gt; a spin that paid             0.1780</span></span>
-<span><span class="co">#&gt; a spin that paid 20x or more 0.6984</span></span>
-<span><span class="co">#&gt; 10 dead spins or more        0.2433</span></span></code></pre></div>
+<span><span class="co">#&gt; a spin that paid             0.1714</span></span>
+<span><span class="co">#&gt; a spin that paid 20x or more 0.9162</span></span>
+<span><span class="co">#&gt; 10 dead spins or more        0.2045</span></span></code></pre></div>
 <p><code>after</code> is the number of spins that came after it; the two
 shares are spins that paid something, in 100.</p>
 </div>
@@ -190,8 +190,8 @@ average.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"10"</span> <span class="op">=</span> <span class="fl">10</span>, <span class="st">"20"</span> <span class="op">=</span> <span class="fl">20</span>, <span class="st">"30"</span> <span class="op">=</span> <span class="fl">30</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>counted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">dead</span><span class="op">[</span><span class="va">ends</span><span class="op">]</span> <span class="op">&gt;=</span> <span class="va">k</span><span class="op">)</span>, `a draw without memory` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;=</span> <span class="va">k</span>, <span class="va">q</span><span class="op">^</span><span class="va">k</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="op">(</span><span class="va">n</span> <span class="op">-</span> <span class="va">k</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">q</span><span class="op">)</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                          10   20  30</span></span>
-<span><span class="co">#&gt; counted               21944 3422 750</span></span>
-<span><span class="co">#&gt; a draw without memory 21833 3426 742</span></span>
+<span><span class="co">#&gt; counted               26252 4202 921</span></span>
+<span><span class="co">#&gt; a draw without memory 26202 4189 907</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">dead</span><span class="op">)</span>                                                    <span class="co"># the longest streak</span></span>
 <span><span class="co">#&gt; [1] 83</span></span>
 <span><span class="va">spins</span><span class="op">$</span><span class="va">slot</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">dead</span><span class="op">)</span><span class="op">]</span></span>
@@ -214,7 +214,7 @@ a win, and you still lost.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu">together</span><span class="op">(</span><span class="fu">ask</span><span class="op">(</span><span class="va">hunch</span><span class="op">)</span><span class="op">)</span>, digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    after share_after share_others difference    from     to</span></span>
-<span><span class="co">#&gt; 1 230139       31.64        31.73    -0.0851 -0.2919 0.1217</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 261360       31.36        31.46   -0.09253 -0.2858 0.1007</span></span></code></pre></div>
 <p>One warning: of every twenty hunches you try, about one falls outside
 its range by luck alone. Write down what you expect first, and be hard
 on anything you find afterwards.</p>

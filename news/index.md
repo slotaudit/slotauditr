@@ -1,5 +1,16 @@
 # Changelog
 
+## slotauditr 0.2.1
+
+- A slot that was counted twice has its second count under
+  `<study>/repeat`:
+  [`sa_studies()`](https://slotaudit.github.io/slotauditr/reference/sa_studies.md)
+  lists it in rows of its own, and
+  [`sa_rounds()`](https://slotaudit.github.io/slotauditr/reference/sa_rounds.md)
+  and
+  [`sa_stated_rtp()`](https://slotaudit.github.io/slotauditr/reference/sa_stated_rtp.md)
+  read it. The two counts are never added up or averaged.
+
 ## slotauditr 0.2.0
 
 - Two data sets come with the package and need no connection:

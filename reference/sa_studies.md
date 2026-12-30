@@ -34,7 +34,9 @@ own game page, where the demo states none for the mode; both `NA` where
 no figure is stated for the mode, as for the two bonus buys of The Dog
 House Megaways), `observed_return_percent`, `observed_return_ci95_low`,
 `observed_return_ci95_high`, `middle_100_spin_return_percent`,
-`study_page`. The list slotaudit.com serves has no sessions and no cost
+`study_page`. A slot that was counted twice has its second count in rows
+of its own, with `study` ending in `/repeat`; the two are never added up
+or averaged. The list slotaudit.com serves has no sessions and no cost
 per round (both `NA`), gives the stated RTP only where the demo states
 it, and has the middle stretch in whole percent, as the study page
 prints it. If the list cannot be downloaded or read, a message says why

@@ -11,7 +11,7 @@ Source:
 [`inst/CITATION`](https://github.com/slotaudit/slotauditr/blob/main/inst/CITATION)
 
 Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round
-Data of SlotAudit. R package version 0.2.0.
+Data of SlotAudit. R package version 0.2.1.
 https://github.com/slotaudit/slotauditr.
 https://doi.org/10.5281/zenodo.25420246
 
@@ -20,7 +20,7 @@ https://doi.org/10.5281/zenodo.25420246
       author = {Matze Karajanov},
       organization = {SlotAudit},
       year = {2026},
-      note = {R package version 0.2.0},
+      note = {R package version 0.2.1},
       url = {https://github.com/slotaudit/slotauditr},
       doi = {10.5281/zenodo.25420246},
     }

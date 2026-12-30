@@ -9,7 +9,7 @@ demo states, what the sample paid back and the middle 100-spin stretch."></head>
 
     <a class="navbar-brand me-2" href="../index.html">slotauditr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,9 @@ list slotaudit.com itself serves; a <code>.json</code> source needs the
   Dog House Megaways),
   <code>observed_return_percent</code>, <code>observed_return_ci95_low</code>,
   <code>observed_return_ci95_high</code>, <code>middle_100_spin_return_percent</code>,
-  <code>study_page</code>. The list slotaudit.com serves has no sessions and no
+  <code>study_page</code>. A slot that was counted twice has its second count in
+  rows of its own, with <code>study</code> ending in <code>/repeat</code>; the two are
+  never added up or averaged. The list slotaudit.com serves has no sessions and no
   cost per round (both <code>NA</code>), gives the stated RTP only where the demo
   states it, and has the middle stretch in whole percent, as the study page
   prints it. If the list cannot be downloaded or read, a message says why

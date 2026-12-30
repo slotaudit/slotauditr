@@ -118,7 +118,7 @@ Method: <https://slotaudit.com/methodology>
 ## How to cite
 
 `citation("slotauditr")` gives both: the package (SlotAudit, *slotauditr
-0.2.0*, <https://github.com/slotaudit/slotauditr>,
+0.2.1*, <https://github.com/slotaudit/slotauditr>,
 <https://doi.org/10.5281/zenodo.25420246>) and the study pages on
 <https://slotaudit.com/studies> that the data comes from. `CITATION.cff`
 has the same.

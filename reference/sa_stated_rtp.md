@@ -21,6 +21,8 @@ sa_stated_rtp(study, refresh = FALSE)
 
   The study folder name, as in the `study` column of
   [`sa_studies()`](https://slotaudit.github.io/slotauditr/reference/sa_studies.md).
+  A slot that was counted twice has its second count under
+  `"<study>/repeat"`.
 
 - refresh:
 
