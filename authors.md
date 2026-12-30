@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/slotaudit/slotauditr/blob/v0.2.1/inst/CITATION)
+[`inst/CITATION`](https://github.com/slotaudit/slotauditr/blob/main/inst/CITATION)
 
 Karajanov, M. (2026). slotauditr: Read and Replay the Open Slot Round
 Data of SlotAudit. R package version 0.2.1.
