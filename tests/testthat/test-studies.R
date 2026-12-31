@@ -56,6 +56,8 @@ big-bass-bonanza-1000-50000-spins-counted-twice/repeat,standard,55
 curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys,standard,70
 the-dog-house-multihold-50000-spins-1000-bonus-buys,standard,51
 jokers-jewels-50000-spins,standard,84
+buffalo-king-50000-spins-1000-bonus-buys,standard,64
+christmas-big-bass-bonanza-50000-spins-1000-bonus-buys,standard,78
 ")
 
 local_real_data <- function(env = parent.frame()) {
